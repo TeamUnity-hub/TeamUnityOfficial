@@ -5,6 +5,7 @@ import { createClient } from
 // ===================================
 // SUPABASE CONFIGURATION
 // ===================================
+// ffegqcsfisybpozknigr
 
 const SUPABASE_URL = 'https://ffegqcsfisybpozknigr.supabase.co';
 
