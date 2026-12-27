@@ -8,8 +8,6 @@
 const TEAM = window.TEAM_DATA || [];
 const LEVELS = window.EXPERIENCE_LEVELS || {};
 
-const SLOTS = 6;
-
 
 // HTML ELEMENTS
 
@@ -111,44 +109,40 @@ function renderChips(skills) {
 
   el.skills.innerHTML = "";
 
-  for (let i = 0; i < SLOTS; i++) {
+  // Render ALL artist skills without a slot limit.
 
-    const skill = skills[i];
+  skills.forEach(skill => {
 
     const chip = document.createElement("div");
 
     chip.className = "chip";
 
-    if (skill) {
+    const level = LEVELS[skill.level];
 
-      const level = LEVELS[skill.level];
+    const text = document.createElement("span");
 
-      const text = document.createElement("span");
+    text.className = "txt";
 
-      text.className = "txt";
+    text.textContent = skill.name;
 
-      text.textContent = skill.name;
+    const dot = document.createElement("span");
 
-      const dot = document.createElement("span");
+    dot.className = "dot";
 
-      dot.className = "dot";
+    dot.style.backgroundColor = level
+      ? level.color
+      : "#9e9e9e";
 
-      dot.style.backgroundColor = level
-        ? level.color
-        : "#9e9e9e";
+    chip.title = level
+      ? `${skill.name} - ${level.label}`
+      : skill.name;
 
-      chip.title = level
-        ? `${skill.name} - ${level.label}`
-        : skill.name;
-
-      chip.appendChild(text);
-      chip.appendChild(dot);
-
-    }
+    chip.appendChild(text);
+    chip.appendChild(dot);
 
     el.skills.appendChild(chip);
 
-  }
+  });
 
 }
 
@@ -243,6 +237,10 @@ function changeTo(newIndex, direction) {
 
     render();
 
+    // Reset skills scroll position for the new artist.
+
+    el.skills.scrollTop = 0;
+
     el.card.classList.add(inClass);
 
     setTimeout(() => {
@@ -333,6 +331,10 @@ function updateFilters() {
 
   render();
 
+  // Reset skills scroll when filters change.
+
+  el.skills.scrollTop = 0;
+
 }
 
 el.search.addEventListener("input", updateFilters);
@@ -357,6 +359,7 @@ el.menuBtn.addEventListener("click", event => {
 
 });
 
+
 // Close menu when clicking outside
 
 document.addEventListener("click", event => {
@@ -374,6 +377,7 @@ document.addEventListener("click", event => {
 
 });
 
+
 // Close menu after selecting a link
 
 el.menuPanel.querySelectorAll("a").forEach(link => {
@@ -387,6 +391,7 @@ el.menuPanel.querySelectorAll("a").forEach(link => {
   });
 
 });
+
 
 // INFORMATION POPUP
 
@@ -405,6 +410,8 @@ el.infoBtn.addEventListener("click", event => {
 
 });
 
+
+// Close information popup when clicking outside
 
 document.addEventListener("click", event => {
 
