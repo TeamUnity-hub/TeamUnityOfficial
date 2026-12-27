@@ -1,8 +1,18 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
 const SUPABASE_URL = 'https://ffegqcsfisybpozknigr.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_H-4gXUeQfeoGgYJ3NUUFRg_lc3mPVlI';
+
+const SUPABASE_ANON_KEY =
+    'sb_publishable_H-4gXUeQfeoGgYJ3NUUFRg_lc3mPVlI';
+
+const GOOGLE_SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbw6AOJlKXdU_vS5tgRSGaU0G3_bZ-mUR_ENrdWeetPTxA6Jhwi7Og-4rMMrh53SStft8w/exec';
+
 
 // ==========================================
 // SUPABASE CLIENT
@@ -165,7 +175,10 @@ function initializeDashboardNavigation() {
     function showSection(sectionId, updateHistory = true) {
         const target = document.getElementById(sectionId);
 
-        if (!target || !target.classList.contains('dashboard-section')) {
+        if (
+            !target ||
+            !target.classList.contains('dashboard-section')
+        ) {
             return;
         }
 
@@ -367,7 +380,8 @@ async function uploadProfilePhoto(file) {
 
         if (updateError) throw updateError;
 
-        const previousPath = currentUser.user_metadata?.profile_photo_path;
+        const previousPath =
+            currentUser.user_metadata?.profile_photo_path;
 
         currentUser = updated.user;
 
@@ -379,7 +393,11 @@ async function uploadProfilePhoto(file) {
                 .remove([previousPath]);
         }
 
-        showMessage(message, 'Profile photo updated successfully.', 'success');
+        showMessage(
+            message,
+            'Profile photo updated successfully.',
+            'success'
+        );
 
     } catch (error) {
         if (uploadedPath) {
@@ -545,8 +563,47 @@ function initializeVerificationInfo() {
 
 
 // ==========================================
+// SEND VERIFICATION EMAIL
+// GOOGLE APPS SCRIPT
+// ==========================================
+
+async function sendVerificationEmail(session) {
+    const response = await fetch(
+        GOOGLE_SCRIPT_URL,
+        {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+
+            body: JSON.stringify({
+                action: 'verification_request',
+                access_token: session.access_token
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            'Google Apps Script could not process the request.'
+        );
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+        throw new Error(
+            result.message || 'Verification email could not be sent.'
+        );
+    }
+
+    return result;
+}
+
+
+// ==========================================
 // REQUEST MEMBER VERIFICATION
-// SUPABASE RPC, NO EDGE FUNCTION REQUIRED
 // ==========================================
 
 async function requestVerification() {
@@ -557,23 +614,23 @@ async function requestVerification() {
 
     if (verificationInProgress) return;
 
-    if (
-        currentProfile.verified === true ||
-        currentProfile.verification_requested === true
-    ) {
-        return;
-    }
+    if (currentProfile.verified === true) return;
+
+    if (currentProfile.verification_requested === true) return;
 
     verificationInProgress = true;
 
     button.disabled = true;
+
     button.innerHTML =
         '<i class="bx bx-loader-alt bx-spin"></i> Submitting...';
 
     showMessage(message, '');
 
+    let requestSaved = false;
+
     try {
-        // Confirm that the member is authenticated.
+        // 1. Confirm the current session.
 
         const {
             data: { session },
@@ -588,24 +645,23 @@ async function requestVerification() {
             );
         }
 
-        // Call the PostgreSQL function directly.
+        // 2. Save verification request in Supabase.
 
         const { data, error } = await supabase.rpc(
             'request_member_verification'
         );
 
-        if (error) {
-            console.error('Verification RPC error:', error);
-            throw error;
-        }
+        if (error) throw error;
 
-        if (!data?.success) {
+        if (!data || data.success !== true) {
             throw new Error(
-                data?.message || 'Could not submit your request.'
+                data?.message || 'Could not submit your verification request.'
             );
         }
 
-        // Refresh the member profile.
+        requestSaved = true;
+
+        // 3. Refresh the actual database profile.
 
         const {
             data: updatedProfile,
@@ -622,20 +678,61 @@ async function requestVerification() {
 
         updateVerificationUI(currentProfile);
 
+        // 4. Send admin notification only for a new request.
+
+        if (data.alreadyRequested === true) {
+            showMessage(
+                message,
+                'Your verification request has already been submitted.',
+                'success'
+            );
+
+            return;
+        }
+
+        // 5. Notify the admin through Google Apps Script.
+
         showMessage(
             message,
-            data.message ||
-            'Your verification request has been submitted successfully!',
-            'success'
+            'Request saved. Sending admin notification...',
+            ''
         );
 
+        try {
+            const emailResult = await sendVerificationEmail(session);
+
+            showMessage(
+                message,
+                emailResult.alreadySent
+                    ? 'Your request is saved. The admin notification was already sent.'
+                    : 'Your verification request was submitted and the admin was notified successfully!',
+                'success'
+            );
+
+        } catch (emailError) {
+            console.error(
+                'Admin notification error:',
+                emailError
+            );
+
+            showMessage(
+                message,
+                'Your verification request was saved, but the admin email could not be confirmed. Please contact TEAM UNITY support.',
+                'error'
+            );
+        }
+
     } catch (error) {
-        console.error('Verification request error:', error);
+        console.error(
+            'Verification request error:',
+            error
+        );
 
         showMessage(
             message,
-            error.message ||
-            'Could not submit your request. Please try again.',
+            requestSaved
+                ? 'Your request was saved, but something went wrong while updating the dashboard.'
+                : error.message || 'Could not submit your request. Please try again.',
             'error'
         );
 
@@ -750,8 +847,6 @@ async function loadDashboard() {
     const profileDetails = $('#profileDetails');
 
     try {
-        // CHECK SESSION
-
         const {
             data: { session },
             error: sessionError
@@ -765,8 +860,6 @@ async function loadDashboard() {
             window.location.replace('./login.html');
             return;
         }
-
-        // VERIFY USER
 
         const {
             data: { user },
@@ -783,8 +876,6 @@ async function loadDashboard() {
         }
 
         currentUser = user;
-
-        // FETCH REGISTRATION
 
         const {
             data: profile,
@@ -813,11 +904,7 @@ async function loadDashboard() {
 
         currentProfile = profile;
 
-        // VERIFICATION STATUS
-
         updateVerificationUI(profile);
-
-        // MEMBER INFORMATION
 
         const name =
             profile.full_name ||
@@ -842,8 +929,6 @@ async function loadDashboard() {
                 (profile.registration_type || 'Member').toUpperCase();
         }
 
-        // PROFILE PHOTO
-
         setDefaultSidebarAvatar();
 
         try {
@@ -852,8 +937,6 @@ async function loadDashboard() {
             console.warn('Profile photo error:', photoError);
             showPhotoPreview(null);
         }
-
-        // DASHBOARD STATISTICS
 
         const statType = $('#statType');
         const statSince = $('#statSince');
@@ -876,11 +959,7 @@ async function loadDashboard() {
                 : '—';
         }
 
-        // PROFILE DETAILS
-
         renderProfile(profile);
-
-        // EDIT PROFILE
 
         fillEditForm(profile);
         setConditionalProfessionFields();
@@ -1021,8 +1100,6 @@ $('#profileForm')?.addEventListener('submit', async event => {
         }
     });
 
-    // PHONE VALIDATION
-
     for (const key of [
         'contact_number',
         'whatsapp_number',
@@ -1040,8 +1117,6 @@ $('#profileForm')?.addEventListener('submit', async event => {
             return;
         }
     }
-
-    // PROFESSION VALIDATION
 
     if (
         updates.profession === 'School' &&
