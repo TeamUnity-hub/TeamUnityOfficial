@@ -62,7 +62,7 @@ window.TEAM_DATA = [
   {
     name: "Ganesh",
     role: "leader",
-    photo: "src/MP-anna.jpg",
+    photo: "src/artist_dashboard_pfl.png",
 
     skills: [
       { name: "Parai", level: "lv3" },
