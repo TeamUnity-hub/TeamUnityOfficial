@@ -13,7 +13,7 @@
 // =======================================================
 
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbzBS9gDbe9Ve7Cpq1f2XM4fGPXHYi6aQ7QWaOowojWXxe4ATePAxy2_bPGTFQqjrS1_/exec";
+  "https://script.google.com/macros/s/AKfycbwyWxLrtAIkG-4szD5_7CArdVY4ZeX53K425AluHkO2zV9JV4TQ4nYfgU9Yz7cyrZ4/exec";
 
 
 const PAGES = {
