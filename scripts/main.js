@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("TEAM UNITY: Main JS loaded.");
@@ -6,12 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // MOBILE MENU
     // ==========================================
 
-    const menuBtn =
-        document.getElementById("menuBtn");
-
-    const mobileNav =
-        document.getElementById("mobileNav");
-
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileNav = document.getElementById("mobileNav");
 
     if (menuBtn && mobileNav) {
 
@@ -19,445 +16,162 @@ document.addEventListener("DOMContentLoaded", () => {
 
             mobileNav.classList.toggle("active");
 
-            const isOpen =
-                mobileNav.classList.contains("active");
+            const isOpen = mobileNav.classList.contains("active");
 
-            menuBtn.setAttribute(
-                "aria-expanded",
-                isOpen ? "true" : "false"
-            );
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
 
         });
 
-
-        const mobileLinks =
-            mobileNav.querySelectorAll("a");
-
-        mobileLinks.forEach((link) => {
+        mobileNav.querySelectorAll("a").forEach(link => {
 
             link.addEventListener("click", () => {
 
                 mobileNav.classList.remove("active");
-
-                menuBtn.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                menuBtn.setAttribute("aria-expanded", "false");
 
             });
 
         });
-    }
 
+        document.addEventListener("click", event => {
+
+            if (
+                !menuBtn.contains(event.target) &&
+                !mobileNav.contains(event.target)
+            ) {
+
+                mobileNav.classList.remove("active");
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            }
+
+        });
+
+    }
 
     // ==========================================
     // HERO SLIDER
     // ==========================================
 
-    const heroSlides =
-        document.getElementById("heroSlides");
-
-    const prevSlide =
-        document.getElementById("prevSlide");
-
-    const nextSlide =
-        document.getElementById("nextSlide");
-
-    const dotsContainer =
-        document.getElementById("dots");
-
+    const heroSlides = document.getElementById("heroSlides");
+    const prevSlide = document.getElementById("prevSlide");
+    const nextSlide = document.getElementById("nextSlide");
+    const dotsContainer = document.getElementById("dots");
 
     if (heroSlides) {
 
-        /*
-         * IMPORTANT:
-         * Your HTML uses "hero-slide",
-         * NOT "slide".
-         */
-        const slides =
-            heroSlides.querySelectorAll(
-                ".hero-slide"
-            );
-
+        const slides = heroSlides.querySelectorAll(".hero-slide");
 
         let currentSlide = 0;
-
         let slideInterval = null;
-
-
-        console.log(
-            "TEAM UNITY: Hero slides found:",
-            slides.length
-        );
-
-
-        // ======================================
-        // SHOW SLIDE
-        // ======================================
 
         function showSlide(index) {
 
-            if (!slides.length) {
-
-                console.error(
-                    "TEAM UNITY: No hero slides found."
-                );
-
-                return;
-            }
-
-
-            // Loop to first slide
+            if (!slides.length) return;
 
             if (index >= slides.length) {
-
                 currentSlide = 0;
-
-            }
-
-            // Loop to last slide
-
-            else if (index < 0) {
-
-                currentSlide =
-                    slides.length - 1;
-
-            }
-
-            // Normal slide
-
-            else {
-
+            } else if (index < 0) {
+                currentSlide = slides.length - 1;
+            } else {
                 currentSlide = index;
             }
 
-
-            // ----------------------------------
-            // UPDATE SLIDES
-            // ----------------------------------
-
-            slides.forEach(
-                (slide, i) => {
-
-                    slide.classList.remove(
-                        "active"
-                    );
-
-
-                    if (
-                        i === currentSlide
-                    ) {
-
-                        slide.classList.add(
-                            "active"
-                        );
-                    }
-
-                }
-            );
-
-
-            // ----------------------------------
-            // UPDATE DOTS
-            // ----------------------------------
+            slides.forEach((slide, i) => {
+                slide.classList.toggle("active", i === currentSlide);
+            });
 
             if (dotsContainer) {
 
-                const dots =
-                    dotsContainer.querySelectorAll(
-                        ".dot"
-                    );
+                dotsContainer.querySelectorAll(".dot").forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentSlide);
+                });
 
-
-                dots.forEach(
-                    (dot, i) => {
-
-                        dot.classList.remove(
-                            "active"
-                        );
-
-
-                        if (
-                            i === currentSlide
-                        ) {
-
-                            dot.classList.add(
-                                "active"
-                            );
-                        }
-
-                    }
-                );
             }
 
-
-            console.log(
-                "TEAM UNITY: Showing slide:",
-                currentSlide + 1
-            );
         }
-
-
-        // ======================================
-        // NEXT SLIDE
-        // ======================================
-
-        function nextHeroSlide() {
-
-            showSlide(
-                currentSlide + 1
-            );
-        }
-
-
-        // ======================================
-        // PREVIOUS SLIDE
-        // ======================================
-
-        function previousHeroSlide() {
-
-            showSlide(
-                currentSlide - 1
-            );
-        }
-
-
-        // ======================================
-        // START AUTOMATIC SLIDER
-        // ======================================
 
         function startSlider() {
 
-            // Stop if there is only one slide
+            if (slides.length <= 1) return;
 
-            if (slides.length <= 1) {
+            clearInterval(slideInterval);
 
-                return;
-            }
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
 
-
-            // Clear existing timer
-
-            clearInterval(
-                slideInterval
-            );
-
-
-            /*
-             * Change slide every 5 seconds.
-             */
-
-            slideInterval =
-                setInterval(
-                    () => {
-
-                        nextHeroSlide();
-
-                    },
-                    5000
-                );
-
-
-            console.log(
-                "TEAM UNITY: Automatic slider started."
-            );
         }
 
-
-        // ======================================
-        // RESTART TIMER
-        // ======================================
-
         function restartSlider() {
-
-            clearInterval(
-                slideInterval
-            );
-
-
+            clearInterval(slideInterval);
             startSlider();
         }
 
+        nextSlide?.addEventListener("click", event => {
 
-        // ======================================
-        // NEXT BUTTON
-        // ======================================
+            event.preventDefault();
+            showSlide(currentSlide + 1);
+            restartSlider();
 
-        if (nextSlide) {
+        });
 
-            nextSlide.addEventListener(
-                "click",
-                (event) => {
+        prevSlide?.addEventListener("click", event => {
 
-                    event.preventDefault();
+            event.preventDefault();
+            showSlide(currentSlide - 1);
+            restartSlider();
 
-                    console.log(
-                        "TEAM UNITY: Next button clicked."
-                    );
+        });
 
+        dotsContainer?.querySelectorAll(".dot").forEach((dot, index) => {
 
-                    nextHeroSlide();
+            dot.addEventListener("click", event => {
 
+                event.preventDefault();
+                showSlide(index);
+                restartSlider();
 
-                    restartSlider();
+            });
 
-                }
-            );
-
-        } else {
-
-            console.error(
-                "TEAM UNITY: Next slide button not found."
-            );
-        }
-
-
-        // ======================================
-        // PREVIOUS BUTTON
-        // ======================================
-
-        if (prevSlide) {
-
-            prevSlide.addEventListener(
-                "click",
-                (event) => {
-
-                    event.preventDefault();
-
-                    console.log(
-                        "TEAM UNITY: Previous button clicked."
-                    );
-
-
-                    previousHeroSlide();
-
-
-                    restartSlider();
-
-                }
-            );
-
-        } else {
-
-            console.error(
-                "TEAM UNITY: Previous slide button not found."
-            );
-        }
-
-
-        // ======================================
-        // DOT BUTTONS
-        // ======================================
-
-        if (dotsContainer) {
-
-            const existingDots =
-                dotsContainer.querySelectorAll(
-                    ".dot"
-                );
-
-
-            /*
-             * Use the dots already present
-             * in your index.html.
-             *
-             * We do NOT delete them.
-             */
-
-            existingDots.forEach(
-                (dot, index) => {
-
-                    dot.addEventListener(
-                        "click",
-                        (event) => {
-
-                            event.preventDefault();
-
-
-                            console.log(
-                                "TEAM UNITY: Dot clicked:",
-                                index + 1
-                            );
-
-
-                            showSlide(index);
-
-
-                            restartSlider();
-
-                        }
-                    );
-
-                }
-            );
-
-
-            console.log(
-                "TEAM UNITY: Dots found:",
-                existingDots.length
-            );
-        }
-
-
-        // ======================================
-        // INITIAL SLIDE
-        // ======================================
+        });
 
         showSlide(0);
-
-
-        // ======================================
-        // START TIMER
-        // ======================================
-
         startSlider();
 
-    } else {
-
-        console.error(
-            "TEAM UNITY: #heroSlides not found."
-        );
     }
 
-
     // ==========================================
-// YEAR TABS
-// ==========================================
+    // YEAR TABS
+    // ==========================================
 
-const yearTabs =
-    document.querySelectorAll(".year-tab");
-
-if (yearTabs.length) {
-
-    yearTabs.forEach((tab) => {
+    document.querySelectorAll(".year-tab").forEach(tab => {
 
         tab.addEventListener("click", () => {
 
-            const year =
-                tab.dataset.year;
-
-            yearTabs.forEach((item) => {
+            document.querySelectorAll(".year-tab").forEach(item => {
                 item.classList.remove("active");
             });
 
             tab.classList.add("active");
 
-            console.log(
-                "TEAM UNITY: Selected year:",
-                year
-            );
+            console.log("TEAM UNITY: Selected year:", tab.dataset.year);
 
         });
 
     });
 
-}
     // ==========================================
-    // LOGIN / PROFILE POPUP
+    // PROFILE PHOTO
+    // ==========================================
+
+    initializeIndexProfilePhoto();
+
+    // ==========================================
+    // LOGIN POPUP
     // ==========================================
 
     initLoginPopup();
-
 
     // ==========================================
     // TRAINER REGISTRATION POPUP
@@ -468,573 +182,410 @@ if (yearTabs.length) {
 });
 
 
-// ==========================================
-// LOGIN POPUP
-// ==========================================
+// =====================================================
+// SUPABASE PROFILE PHOTO CONFIGURATION
+// =====================================================
 
-function initLoginPopup() {
+async function initializeIndexProfilePhoto() {
 
-// Any element with data-login will open
-// the same reusable login iframe.
+    const photo = document.getElementById("indexProfilePhoto");
+    const defaultIcon = document.getElementById("indexDefaultProfileIcon");
 
-const loginButtons =
-    document.querySelectorAll("[data-login]");
+    if (!photo || !defaultIcon) return;
 
+    function showDefault() {
 
-const loginOverlay =
-    document.getElementById(
-        "loginOverlay"
-    );
+        photo.removeAttribute("src");
+        photo.hidden = true;
+        defaultIcon.hidden = false;
 
+    }
 
-const closeLogin =
-    document.getElementById(
-        "closeLogin"
-    );
+    function showPhoto(url) {
 
+        photo.onload = () => {
+            photo.hidden = false;
+            defaultIcon.hidden = true;
+        };
 
-const loginFrame =
-    document.getElementById(
-        "loginFrame"
-    );
+        photo.onerror = () => {
+            showDefault();
+        };
 
+        photo.src = url;
 
-if (
-    !loginButtons.length ||
-    !loginOverlay ||
-    !closeLogin ||
-    !loginFrame
-) {
+    }
 
-    console.error(
-        "TEAM UNITY: Login popup elements not found."
-    );
+    showDefault();
 
-    return;
+    try {
+
+        if (!window.supabase || !window.supabase.createClient) {
+
+            console.error("TEAM UNITY: Supabase library not loaded.");
+            return;
+
+        }
+
+        const SUPABASE_URL =
+            "https://ffegqcsfisybpozknigr.supabase.co";
+
+        const SUPABASE_ANON_KEY =
+            "sb_publishable_H-4gXUeQfeoGgGJ3NUUFRg_lc3mPVlI";
+
+        // Same authentication storage as dashboard.
+
+        const authStorage = {
+
+            getItem: async key =>
+                localStorage.getItem(key) ??
+                sessionStorage.getItem(key),
+
+            setItem: async (key, value) => {
+
+                if (
+                    sessionStorage.getItem(key) !== null &&
+                    localStorage.getItem(key) === null
+                ) {
+
+                    sessionStorage.setItem(key, value);
+
+                } else {
+
+                    localStorage.setItem(key, value);
+
+                }
+
+            },
+
+            removeItem: async key => {
+
+                localStorage.removeItem(key);
+                sessionStorage.removeItem(key);
+
+            }
+
+        };
+
+        const supabase = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY,
+            {
+                auth: {
+                    storage: authStorage,
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true
+                }
+            }
+        );
+
+        // Retrieve authenticated user.
+
+        const {
+            data: { user },
+            error: userError
+        } = await supabase.auth.getUser();
+
+        if (userError || !user) {
+
+            showDefault();
+
+            console.log("TEAM UNITY: No authenticated profile photo.");
+            return;
+
+        }
+
+        const path = user.user_metadata?.profile_photo_path;
+
+        if (!path) {
+
+            showDefault();
+
+            console.log("TEAM UNITY: User has no profile photo.");
+            return;
+
+        }
+
+        // Generate signed URL from private bucket.
+
+        const {
+            data,
+            error
+        } = await supabase.storage
+            .from("profile-photos")
+            .createSignedUrl(path, 60 * 60);
+
+        if (error || !data?.signedUrl) {
+
+            console.error(
+                "TEAM UNITY: Profile photo loading failed:",
+                error?.message
+            );
+
+            showDefault();
+            return;
+
+        }
+
+        showPhoto(data.signedUrl);
+
+        console.log("TEAM UNITY: Profile photo loaded.");
+
+        // Listen for authentication changes.
+
+        supabase.auth.onAuthStateChange(async (event, session) => {
+
+            if (event === "SIGNED_OUT" || !session?.user) {
+
+                showDefault();
+                return;
+
+            }
+
+            if (
+                event === "USER_UPDATED" ||
+                event === "SIGNED_IN" ||
+                event === "TOKEN_REFRESHED"
+            ) {
+
+                const updatedPath =
+                    session.user.user_metadata?.profile_photo_path;
+
+                if (!updatedPath) {
+
+                    showDefault();
+                    return;
+
+                }
+
+                const {
+                    data: refreshedPhoto,
+                    error: refreshError
+                } = await supabase.storage
+                    .from("profile-photos")
+                    .createSignedUrl(updatedPath, 60 * 60);
+
+                if (refreshError || !refreshedPhoto?.signedUrl) {
+
+                    showDefault();
+                    return;
+
+                }
+
+                showPhoto(refreshedPhoto.signedUrl);
+
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "TEAM UNITY: Profile photo initialization error:",
+            error
+        );
+
+        showDefault();
+
+    }
+
 }
 
 
-    // ==========================================
-    // CHECK LOGIN STATUS
-    // ==========================================
+// =====================================================
+// LOGIN POPUP
+// =====================================================
+
+function initLoginPopup() {
+
+    const loginButtons = document.querySelectorAll("[data-login]");
+    const loginOverlay = document.getElementById("loginOverlay");
+    const closeLogin = document.getElementById("closeLogin");
+    const loginFrame = document.getElementById("loginFrame");
+
+    if (
+        !loginButtons.length ||
+        !loginOverlay ||
+        !closeLogin ||
+        !loginFrame
+    ) return;
 
     function isLoggedIn() {
 
         return (
-
-            localStorage.getItem(
-                "teamUnityLoggedIn"
-            ) === "true"
-
-            &&
-
-            localStorage.getItem(
-                "currentUser"
-            ) !== null
-
+            localStorage.getItem("teamUnityLoggedIn") === "true" &&
+            localStorage.getItem("currentUser") !== null
         );
+
     }
-
-
-    // ==========================================
-    // OPEN POPUP
-    // ==========================================
 
     function openPopup() {
 
-        console.log(
-            "TEAM UNITY: Opening profile popup."
-        );
+        loginOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
 
+        loginFrame.src = isLoggedIn()
+            ? "dashboard.html"
+            : "login.html";
 
-        loginOverlay.classList.add(
-            "active"
-        );
-
-
-        document.body.style.overflow =
-            "hidden";
-
-
-        if (isLoggedIn()) {
-
-            console.log(
-                "TEAM UNITY: User already logged in."
-            );
-
-
-            loginFrame.src =
-                "dashboard.html";
-
-        } else {
-
-            console.log(
-                "TEAM UNITY: User is not logged in."
-            );
-
-
-            loginFrame.src =
-                "login.html";
-        }
     }
-
-
-    // ==========================================
-    // CLOSE POPUP
-    // ==========================================
 
     function closePopup() {
 
-        console.log(
-            "TEAM UNITY: Closing profile popup."
-        );
-
-
-        loginOverlay.classList.remove(
-            "active"
-        );
-
-
+        loginOverlay.classList.remove("active");
         document.body.style.overflow = "";
 
-        /*
-         * DO NOT reset loginFrame.src.
-         *
-         * Closing the popup must not log
-         * the user out.
-         */
     }
 
+    loginButtons.forEach(button => {
 
-// ==========================================
-// ALL LOGIN BUTTONS
-// ==========================================
-
-loginButtons.forEach((button) => {
-
-    button.addEventListener(
-        "click",
-        (event) => {
+        button.addEventListener("click", event => {
 
             event.preventDefault();
-
             openPopup();
 
+        });
+
+    });
+
+    closeLogin.addEventListener("click", closePopup);
+
+    loginOverlay.addEventListener("click", event => {
+
+        if (event.target === loginOverlay) {
+            closePopup();
         }
-    );
 
-});
+    });
 
-    // ==========================================
-    // CLOSE BUTTON
-    // ==========================================
+    document.addEventListener("keydown", event => {
 
-    closeLogin.addEventListener(
-        "click",
-        closePopup
-    );
-
-
-    // ==========================================
-    // CLICK OUTSIDE POPUP
-    // ==========================================
-
-    loginOverlay.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target ===
-                loginOverlay
-            ) {
-
-                closePopup();
-
-            }
-
+        if (
+            event.key === "Escape" &&
+            loginOverlay.classList.contains("active")
+        ) {
+            closePopup();
         }
-    );
 
+    });
 
-    // ==========================================
-    // ESC KEY
-    // ==========================================
+    window.addEventListener("message", event => {
 
-    document.addEventListener(
-        "keydown",
-        (event) => {
+        if (event.origin !== window.location.origin) return;
 
-            if (
-                event.key === "Escape" &&
-                loginOverlay.classList.contains(
-                    "active"
-                )
-            ) {
+        if (event.data?.type === "TEAM_UNITY_LOGOUT") {
 
-                closePopup();
-
-            }
+            loginFrame.src = "login.html";
+            return;
 
         }
-    );
 
+        if (event.data?.type !== "TEAM_UNITY_AUTH_SUCCESS") return;
 
-    // ==========================================
-    // MESSAGES FROM LOGIN / DASHBOARD
-    // ==========================================
+        const destination =
+            event.data.destination || "dashboard.html";
 
-    window.addEventListener(
-        "message",
-        (event) => {
+        loginOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+        loginFrame.src = destination;
 
-            console.log(
-                "TEAM UNITY: Message received:",
-                event.data
-            );
+    });
 
-
-            // --------------------------------------
-            // SECURITY CHECK
-            // --------------------------------------
-
-            if (
-                event.origin !==
-                window.location.origin
-            ) {
-
-                console.warn(
-                    "TEAM UNITY: Message from unknown origin."
-                );
-
-                return;
-            }
-
-
-            // --------------------------------------
-            // LOGOUT
-            // --------------------------------------
-
-            if (
-                event.data &&
-                event.data.type ===
-                    "TEAM_UNITY_LOGOUT"
-            ) {
-
-                console.log(
-                    "TEAM UNITY: Logout received."
-                );
-
-
-                loginFrame.src =
-                    "login.html";
-
-
-                return;
-            }
-
-
-            // --------------------------------------
-            // LOGIN SUCCESS
-            // --------------------------------------
-
-            if (
-                !event.data ||
-                event.data.type !==
-                    "TEAM_UNITY_AUTH_SUCCESS"
-            ) {
-
-                return;
-            }
-
-
-            console.log(
-                "TEAM UNITY: Authentication successful."
-            );
-
-
-            const destination =
-                event.data.destination ||
-                "dashboard.html";
-
-
-            // Keep popup open
-
-            loginOverlay.classList.add(
-                "active"
-            );
-
-
-            document.body.style.overflow =
-                "hidden";
-
-
-            // Load dashboard in same popup
-
-            loginFrame.src =
-                destination;
-
-
-            console.log(
-                "TEAM UNITY: Loading:",
-                destination
-            );
-
-        }
-    );
 }
 
 
-// ==========================================
+// =====================================================
 // TRAINER REGISTRATION POPUP
-// ==========================================
+// =====================================================
 
 function initTrainerPopup() {
 
-// Any element with data-trainer will open
-// the reusable trainer registration iframe.
+    const trainerButtons = document.querySelectorAll("[data-trainer]");
+    const trainerOverlay = document.getElementById("trainerOverlay");
+    const closeTrainer = document.getElementById("closeTrainer");
+    const trainerFrame = document.getElementById("trainerFrame");
 
-const trainerButtons =
-    document.querySelectorAll("[data-trainer]");
-
-
-const trainerOverlay =
-    document.getElementById(
-        "trainerOverlay"
-    );
-
-
-const closeTrainer =
-    document.getElementById(
-        "closeTrainer"
-    );
-
-
-const trainerFrame =
-    document.getElementById(
-        "trainerFrame"
-    );
-
-
-if (
-    !trainerButtons.length ||
-    !trainerOverlay ||
-    !closeTrainer ||
-    !trainerFrame
-) {
-
-    console.error(
-        "TEAM UNITY: Trainer popup elements not found."
-    );
-
-    return;
-}
-
-
-    // ==========================================
-    // OPEN POPUP
-    // ==========================================
+    if (
+        !trainerButtons.length ||
+        !trainerOverlay ||
+        !closeTrainer ||
+        !trainerFrame
+    ) return;
 
     function openTrainerPopup() {
 
-        console.log(
-            "TEAM UNITY: Opening trainer registration popup."
-        );
+        trainerOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
 
+        trainerFrame.src = "trainer-registeration.html";
 
-        trainerOverlay.classList.add(
-            "active"
-        );
-
-
-        document.body.style.overflow =
-            "hidden";
-
-
-        /*
-         * Always start the trainer form fresh
-         * each time it's opened.
-         */
-
-        trainerFrame.src =
-            "trainer-registeration.html";
     }
-
-
-    // ==========================================
-    // CLOSE POPUP
-    // ==========================================
 
     function closeTrainerPopup() {
 
-        console.log(
-            "TEAM UNITY: Closing trainer registration popup."
-        );
-
-
-        trainerOverlay.classList.remove(
-            "active"
-        );
-
-
+        trainerOverlay.classList.remove("active");
         document.body.style.overflow = "";
 
-
-        /*
-         * Clear the iframe src on close so the
-         * form fully resets next time it opens.
-         */
-
         trainerFrame.src = "";
+
     }
 
+    trainerButtons.forEach(button => {
 
-// ==========================================
-// ALL TRAINER BUTTONS
-// ==========================================
+        button.addEventListener("click", event => {
 
-trainerButtons.forEach((button) => {
-    button.addEventListener(
-        "click",
-        (event) => {
             event.preventDefault();
             event.stopPropagation();
 
-            console.log(
-                "TEAM UNITY: Trainer button clicked."
-            );
-
             openTrainerPopup();
+
+        });
+
+    });
+
+    closeTrainer.addEventListener("click", closeTrainerPopup);
+
+    trainerOverlay.addEventListener("click", event => {
+
+        if (event.target === trainerOverlay) {
+            closeTrainerPopup();
         }
-    );
-});
 
+    });
 
-    // ==========================================
-    // CLOSE BUTTON
-    // ==========================================
+    document.addEventListener("keydown", event => {
 
-    closeTrainer.addEventListener(
-        "click",
-        closeTrainerPopup
-    );
-
-
-    // ==========================================
-    // CLICK OUTSIDE POPUP
-    // ==========================================
-
-    trainerOverlay.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target ===
-                trainerOverlay
-            ) {
-
-                closeTrainerPopup();
-
-            }
-
-        }
-    );
-
-
-    // ==========================================
-    // ESC KEY
-    // ==========================================
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-
-            if (
-                event.key === "Escape" &&
-                trainerOverlay.classList.contains(
-                    "active"
-                )
-            ) {
-
-                closeTrainerPopup();
-
-            }
-
-        }
-    );
-
-
-    // ==========================================
-    // MESSAGES FROM TRAINER FORM
-    // ==========================================
-
-    window.addEventListener(
-        "message",
-        (event) => {
-
-            // --------------------------------------
-            // SECURITY CHECK
-            // --------------------------------------
-
-            if (
-                event.origin !==
-                window.location.origin
-            ) {
-
-                console.warn(
-                    "TEAM UNITY: Trainer message from unknown origin."
-                );
-
-                return;
-            }
-
-
-            // --------------------------------------
-            // TRAINER FORM SUBMITTED
-            // --------------------------------------
-
-            if (
-                !event.data ||
-                event.data.type !==
-                    "TEAM_UNITY_TRAINER_SUBMITTED"
-            ) {
-
-                return;
-            }
-
-
-            console.log(
-                "TEAM UNITY: Trainer registration submitted."
-            );
-
+        if (
+            event.key === "Escape" &&
+            trainerOverlay.classList.contains("active")
+        ) {
 
             closeTrainerPopup();
 
         }
-    );
-        
-    // ==========================================
-    // TRAINER REGISTRATION SUCCESS
-    // ==========================================
 
-    window.addEventListener("message", (event) => {
-        if (event.origin !== window.location.origin) {
-            return;
-        }
-
-        if (
-            !event.data ||
-            event.data.type !== "TEAM_UNITY_TRAINER_AUTH_SUCCESS"
-        ) {
-            return;
-        }
-
-        console.log(
-            "TEAM UNITY: Trainer registration successful. Opening dashboard."
-        );
-
-        closeTrainerPopup();
-
-        window.location.href =
-            event.data.destination || "dashboard.html";
     });
+
+    window.addEventListener("message", event => {
+
+        if (event.origin !== window.location.origin) return;
+
+        if (event.data?.type === "TEAM_UNITY_TRAINER_SUBMITTED") {
+
+            closeTrainerPopup();
+
+        }
+
+        if (event.data?.type === "TEAM_UNITY_TRAINER_AUTH_SUCCESS") {
+
+            closeTrainerPopup();
+
+            window.location.href =
+                event.data.destination || "dashboard.html";
+
+        }
+
+    });
+
 }
