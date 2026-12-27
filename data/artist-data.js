@@ -60,21 +60,28 @@ window.EXPERIENCE_LEVELS = {
 window.TEAM_DATA = [
 
   {
-    name: "Mani Pandian",
+    name: "Ganesh",
     role: "leader",
     photo: "src/MP-anna.jpg",
 
     skills: [
-      { name: "Parai", level: "lv5" },
-      { name: "oyil", level: "lv5" },
-      { name: "Lead", level: "lv5" },
-      { name: "Organizer", level: "lv5" },
-      { name: "Dance", level: "lv5" }
-    ]
+      { name: "Parai", level: "lv3" },
+      { name: "Oyil", level: "lv3" },
+      { name: "Karagam", level: "lv3" },
+      { name: "Mime", level: "lv3" },
+      { name: "Street Play", level: "lv3" },
+      { name: "Adzap", level: "lv3"},
+      { name: "Channel surfing", level: "lv3"},
+      { name: "Editing", level: "lv4"},
+      { name: "Portrait", level: "lv5"},
+      { name: "singing", level: "lv5"},
+      { name: "Marakkal", level: "lv3"}
+    ],
+    Discription: "A multidisciplinary artist skiled in trlk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3-8 years of experience across various art forms."
   },
-
+/*
   {
-    name: "Saran",
+    name: "",
     role: "co-lead",
     photo: "",
 
@@ -84,5 +91,5 @@ window.TEAM_DATA = [
       { name: "Dance", level: "lv4" },
       { name: "Oyil", level: "lv4" }
     ]
-  },
+  },*/
 ];
