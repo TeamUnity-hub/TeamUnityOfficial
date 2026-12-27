@@ -904,9 +904,6 @@ select:focus-visible {
 
 /* Artist skills: scroll when content exceeds available space */
 .skills-box {
-    max-height: 180px;
-    overflow-y: auto;
-    overflow-x: hidden;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: #b8b8b8 transparent;
