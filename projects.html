@@ -84,48 +84,38 @@
 
             <!-- Desktop Navigation -->
 
-            <nav class="desktop-nav" aria-label="Main Navigation">
-                <a href="index.html">Home</a>
-                <a href="index.html#who">Who Are We</a>
-                <a href="index.html#projects">Projects</a>
-                <a href="index.html#join">Join With Us</a>
-                <a href="#contact">Contact Us</a>
-                <a href="dashboard.htm">Profile</a>
-                <a href="profile.html">Artist's we Got</a>
-            </nav>
-
-            <!-- Login / Profile Button -->
-            <!-- Profile 
-      <button class="profile-btn" aria-label="Login">
-        <i class="fa fa-user-circle"></i>
-      </button>
-    -->
-      <div class="placeholder" class="profile-btn"></div>
-
-            <!-- Mobile Menu Button -->
-            <button
-                class="menu-btn"
-                id="menuBtn"
-                type="button"
-                aria-label="Open Navigation"
-                aria-expanded="false"
-            >
-                ☰
-            </button>
-
-        </div>
-
-        <!-- Mobile Navigation -->
-        <nav class="mobile-nv" aria-label="mobileNav">
-            <a href="index.html">Home</a>
-            <a href="index.html#who">Who Are We</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#join">Join With Us</a>
-            <a href="#contact">Contact Us</a>
-            <a href="dashboard.htm">Profile</a>
-            <a href="profile.html">Artist's we Got</a>
+            <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="#who">Who Are We</a>
+        <a href="#works">Our Works</a>
+        <a href="#join">Join With Us</a>
+        <a href="#contact">Contact Us</a>
+        <a href="dashboard.html">profile</a>
+        <a href="profile.html">Artist's we Got</a>
       </nav>
 
+      <!-- Profile -->
+      <button class="profile-btn" id="indexProfileButton" type="button" aria-label="Login" onclick="window.location.href='dashboard.html'">
+        <img id="indexProfilePhoto" class="index-profile-photo" alt="Profile picture" hidden>
+        <i id="indexDefaultProfileIcon" class="fa fa-user-circle" aria-hidden="true"></i>
+      </button>
+      <!-- <div class="placeholder" class="profile-btn"></div> -->
+
+      <!-- Mobile Menu -->
+      <button class="menu-btn" id="menuBtn" aria-label="Open Navigation" aria-expanded="false">☰</button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="#who">Who Are We</a>
+      <a href="#works">Our Works</a>
+      <a href="#join">Join With Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="dashboard.html">Profile</a>
+      <a href="profile.html">Artist's we Got</a>
+    </nav>
     </header>
 
 
