@@ -900,3 +900,29 @@ select:focus-visible {
 #indexDefaultProfileIcon {
     font-size: 28px;
 }
+
+
+/* Artist skills: scroll when content exceeds available space */
+.skills-box {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b8b8b8 transparent;
+    padding-right: 6px;
+}
+
+/* Chrome, Edge and Safari */
+.skills-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.skills-box::-webkit-scrollbar-thumb {
+    background: #b8b8b8;
+    border-radius: 10px;
+}
+
+.skills-box::-webkit-scrollbar-track {
+    background: transparent;
+}
