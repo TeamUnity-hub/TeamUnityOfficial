@@ -269,34 +269,52 @@ button {
 
 /* MOBILE NAVIGATION */
 
+/* =========================================================
+   MOBILE NAV — floating dropdown (same as profiles page)
+========================================================= */
+
 .mobile-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
 
-    flex-direction: column;
-    gap: 0;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: clamp(14px, 4vw, 28px);
 
-    padding: 10px 28px 20px;
+  width: min(260px, calc(100vw - 28px));
+  padding: 12px 18px;
+  gap: 0;
 
-    background: var(--paper);
-    border-top: 1px solid var(--blue-100);
-    box-shadow: 0 8px 18px rgba(22, 38, 76, 0.12);
+  background: #ffffff;
+  border: 2px solid var(--yellow);
+  border-radius: 16px;
 
-    z-index: 9999;
+  box-shadow: 0 12px 35px rgba(22, 38, 76, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+
+  z-index: 3000;
 }
 
 .mobile-nav a {
   display: block;
-    padding: 13px 4px;
-
-    font-weight: 500;
-    color: var(--blue-700);
-
-    text-decoration: none;
-    border-bottom: 1px solid var(--blue-050);
+  padding: 13px 8px;
+  text-decoration: none;
+  color: var(--blue-900);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--blue-050);
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .mobile-nav a:last-child {
@@ -316,6 +334,10 @@ button {
 
 .mobile-nav.active {
   display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 /* TABLET AND MOBILE */
