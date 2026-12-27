@@ -4,8 +4,8 @@
 ========================================================= */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL = "https://wtyqoamsuhpxhvminyil.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_jZplcvsUaiYgHRWvGzmhmQ_jE4OB3Pp";
+const SUPABASE_URL = "https://ffegqcsfisybpozknigr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_H-4gXUeQfeoGgYJ3NUUFRg_lc3mPVlI";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
