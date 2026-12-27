@@ -182,6 +182,7 @@ button { font-family: inherit; cursor: pointer; }
   top: 0;
   z-index: 50;
   background: rgba(255, 255, 255, 1);
+  border-bottom: 2px solid #E6E196;
   backdrop-filter: blur(12px); 
   -webkit-backdrop-filter: blur(12px);
 }
@@ -247,17 +248,20 @@ button { font-family: inherit; cursor: pointer; }
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid var(--blue-100);
   background: var(--yellow-050);
   color: var(--blue);
   display: grid;
   place-items: center;
+  border: 2px solid var(--blue, #3354A5);
+  outline: 2px solid var(--blue, #3354A5);
+  outline-offset: 4px;
+
 }
 
 .fa-user-circle {
   color: var(--blue);
   font-size: 30px;
-  transform: translateX(-3px);
+  transform: translateX(0px);
 }
 
 .menu-btn {
@@ -271,26 +275,74 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--blue-900);
 }
 
+/* =========================================================
+   MOBILE NAV — floating dropdown (same as profiles page)
+========================================================= */
+
 .mobile-nav {
-  display: none;
+  display: flex;
   flex-direction: column;
-  padding: 10px 28px 20px;
-  border-top: 1px solid var(--blue-100);
+
+  position: absolute;
+  top: calc(100% + 10px);
+  right: clamp(14px, 4vw, 28px);
+
+  width: min(260px, calc(100vw - 28px));
+  padding: 12px 18px;
+  gap: 0;
+
+  background: #ffffff;
+  border: 2px solid var(--yellow);
+  border-radius: 16px;
+
+  box-shadow: 0 12px 35px rgba(22, 38, 76, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+
+  z-index: 3000;
 }
 
 .mobile-nav a {
-  padding: 13px 4px;
+  display: block;
+  padding: 13px 8px;
+  text-decoration: none;
+  color: var(--blue-900);
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 500;
-  color: var(--blue-700);
   border-bottom: 1px solid var(--blue-050);
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
-.mobile-nav a.active { color: var(--blue); font-weight: 700; }
+.mobile-nav a:last-child {
+  border-bottom: none;
+}
 
-.mobile-nav.active { display: flex; }
+.mobile-nav a:hover,
+.mobile-nav a.active {
+  color: var(--blue);
+  font-weight: 700;
+  padding-left: 13px;
+}
+
+.mobile-nav.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
 
 @media (max-width: 860px) {
-  .desktop-nav, .profile-btn { display: none; }
+  .desktop-nav, .profile-btn { display: none !important; }
   .menu-btn { display: grid; place-items: center; }
 }
 
@@ -1154,4 +1206,49 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes colorchange {
   0% {color: #ff0000;}
   50% {color: #ffffff;}
+}
+
+/* =========================================
+   NAVBAR PROFILE PHOTO
+========================================= */
+
+.profile-btn {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    background: var(--blue-100, #dde4f3);
+    color: var(--blue, #3354A5);
+
+    flex-shrink: 0;
+}
+
+.index-profile-photo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+.profile-btn i {
+    font-size: 25px;
+}
+
+.profile-btn img[hidden],
+.profile-btn i[hidden] {
+    display: none;
 }
