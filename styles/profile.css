@@ -94,9 +94,30 @@ button, select, input {
   display: block;
 }
 
-.brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; transform: translateX(-5px);}
-.brand-text b { color:#000; font-weight: bolder; font-family: 'Montserrat', sans-serif ; font-size: 0.8rem; letter-spacing: .02em; }
-.brand-text small { font-weight: bolder; font-family: 'Montserrat', sans-serif ; font-size: 1.2rem; color: var(--blue); letter-spacing: .02em; margin-top: 1px; }
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  transform: translateX(-5px);
+}
+
+.brand-text b {
+  color: #000;
+  font-weight: bolder;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: .02em;
+}
+
+.brand-text small {
+  font-weight: bolder;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  color: var(--blue);
+  letter-spacing: .02em;
+  margin-top: 1px;
+}
 
 /* DESKTOP NAVIGATION */
 
@@ -133,12 +154,11 @@ button, select, input {
 /* PROFILE BUTTON */
 
 .profile-btn {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
   border: 2px solid #3354A5;
   outline: 2px solid #3354A5;
   outline-offset: 3px;
@@ -147,29 +167,36 @@ button, select, input {
   color: #3354A5;
   cursor: pointer;
   transition: transform 0.25s ease;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .profile-btn:hover {
   transform: scale(1.06);
 }
 
-.profile-btn i {
-  font-size: 23px;
-}
-
 .index-profile-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   border-radius: 50%;
+  display: block;
 }
 
-.profile-btn img[hidden] {
-  display: none;
+.index-profile-photo[hidden],
+#indexDefaultProfileIcon[hidden] {
+  display: none !important;
 }
 
-.profile-btn img:not([hidden]) + i {
-  display: none;
+#indexDefaultProfileIcon {
+  font-size: 28px;
 }
 
 /* MOBILE MENU BUTTON */
@@ -199,32 +226,24 @@ button, select, input {
 .mobile-nav {
   display: flex;
   flex-direction: column;
-
   position: absolute;
   top: calc(100% + 10px);
   right: clamp(14px, 4vw, 28px);
-
   width: min(260px, calc(100vw - 28px));
   padding: 12px 18px;
   gap: 0;
-
   background: #ffffff;
   border: 1.5px solid #E6E196;
   border-radius: 16px;
-
   box-shadow: 0 12px 35px rgba(15, 28, 69, 0.25);
-
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
   transform: translateY(-10px);
-
   transition:
     opacity 0.25s ease,
     transform 0.25s ease,
     visibility 0.25s ease;
-
   z-index: 3000;
 }
 
@@ -463,16 +482,46 @@ button, select, input {
   white-space: nowrap;
 }
 
-/* SKILLS */
+/* =========================
+   SKILLS: VERTICAL SCROLL
+========================= */
 
 .skills-box {
   background: var(--navy);
   border-radius: 18px;
-  padding: 16px;
+  padding: 16px 16px 16px 16px;
+
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 14px;
+
+  /* Scroll settings */
+  max-height: 180px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #b8b8b8 transparent;
 }
+
+/* Chrome, Edge and Safari */
+
+.skills-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.skills-box::-webkit-scrollbar-thumb {
+  background: #b8b8b8;
+  border-radius: 10px;
+}
+
+.skills-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* SKILL CHIP */
 
 .chip {
   background: var(--white);
@@ -487,6 +536,7 @@ button, select, input {
   font-weight: 600;
   color: var(--ink);
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .chip .txt {
@@ -836,90 +886,6 @@ select:focus-visible {
   place-items: center;
   font-size: 18px;
   cursor: pointer;
-
-  z-index: 99999;
-  isolation: isolate;
-}
-
-/* KEEP FLOATING BUTTON ABOVE THE CAROUSEL */
-
-.top-float-btn {
-  position: fixed;
-  top: 85px;
-  right: 18px;
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  cursor: pointer;
   z-index: 2147483647;
-}
-
-
-.profile-btn {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    overflow: hidden;
-
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.index-profile-photo {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-
-    border-radius: 50%;
-    display: block;
-}
-
-.index-profile-photo[hidden],
-#indexDefaultProfileIcon[hidden] {
-    display: none !important;
-}
-
-#indexDefaultProfileIcon {
-    font-size: 28px;
-}
-
-
-/* Artist skills: scroll when content exceeds available space */
-.skills-box {
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #b8b8b8 transparent;
-    padding-right: 6px;
-}
-
-/* Chrome, Edge and Safari */
-.skills-box::-webkit-scrollbar {
-    width: 5px;
-}
-
-.skills-box::-webkit-scrollbar-thumb {
-    background: #b8b8b8;
-    border-radius: 10px;
-}
-
-.skills-box::-webkit-scrollbar-track {
-    background: transparent;
+  isolation: isolate;
 }
