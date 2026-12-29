@@ -4,6 +4,7 @@ window.projectDatas2024 = [
 
     {
         ID: "volunteering",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1poaOc0gHssx7TP4lM3Oly4G-DJc9B-Yr",
         imageSlider: [
             "/api/drive-image/1poaOc0gHssx7TP4lM3Oly4G-DJc9B-Yr",

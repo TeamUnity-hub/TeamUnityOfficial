@@ -3,6 +3,7 @@ window.projectDatas2025 = [
     // AUG 2025
     {
         ID: "skill-lab",
+        filter: ["skill-lab", "college"],
         image: "/api/drive-image/1AkrrdSIpa3qrtBuYeZCW7K2rZK5wsk73",
         imageSlider: [
             "/api/drive-image/1Vi6xxKvjAGfWG5jPq2U9Iny9-mCTnH5J",
@@ -20,6 +21,7 @@ window.projectDatas2025 = [
 
     {
         ID: "performance",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1TAKA_UV0lF3h233bo2bn5PGljnobFJre",
         imageSlider: [
             "/api/drive-image/1TAKA_UV0lF3h233bo2bn5PGljnobFJre",
@@ -37,6 +39,7 @@ window.projectDatas2025 = [
 
     {
         ID: "volunteering",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1DtZdMV_ou6NiqrE5-wXqBqPZy85aIo80",
         imageSlider: [
             "/api/drive-image/1DtZdMV_ou6NiqrE5-wXqBqPZy85aIo80",

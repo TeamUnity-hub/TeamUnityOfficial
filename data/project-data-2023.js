@@ -4,6 +4,7 @@ window.projectDatas2023 = [
 
     {
         ID: "awarness",
+        filter: ["skill-lab"],
         image: "/api/drive-image/16Xu1kXX4wE23O3c9KVICBSacqbx2qvwE",
         imageSlider: [
             "/api/drive-image/1eK0R2ywTL8uaVfqjLRo0p7cNW7JgqN7o",
@@ -20,6 +21,7 @@ window.projectDatas2023 = [
 
     {
         ID: "awarness",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1HNKUgpEMjxlfZqIpIQbRNUCOGJ1T_b1Z",
         imageSlider: [
             "/api/drive-image/1Js5XfgcFlW4_GkG0MVdNpg3Ym6VbED0D",
@@ -34,6 +36,7 @@ window.projectDatas2023 = [
 
     {
         ID: "awarness",
+        filter: ["college"],
         image: "/api/drive-image/1uuWUy457Pa9mjxyy7zqgbUHRh38kiTaA",
         imageSlider: [
             "/api/drive-image/1uuWUy457Pa9mjxyy7zqgbUHRh38kiTaA",
@@ -49,6 +52,7 @@ window.projectDatas2023 = [
 
     {
         ID: "volunteering",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1shzG-7FeZIp6x8EDBmj7hsiUn8ryDfzP",
         imageSlider: [
             "/api/drive-image/14lMj6M7PBw2vy9ACG9ewN9s6zRSCvwxz",
@@ -65,6 +69,7 @@ window.projectDatas2023 = [
     
     {
         ID: "performance",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1C-Nw8kbC5BFkwYANT-g7K1u0ev2DvBgm",
         imageSlider: [
             "/api/drive-image/1RqHk_Uvbl02eVIUWZtqf3rMwVYEbbAth",
@@ -79,6 +84,7 @@ window.projectDatas2023 = [
 
     {
         ID: "performance",
+        filter: ["school"],
         image: "/api/drive-image/1JzIhvDRGryu4nVmEWsi_HKq_UYJVVjYt",
         imageSlider: [
             "/api/drive-image/135XOzQnFHVSl0Ed-U5YvQ1lVw8JAUlAr",
@@ -96,6 +102,7 @@ window.projectDatas2023 = [
 
     {
         ID: "performance",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1u9k_8aLRQ51Wfdm0x_dhTOj3yT_YF80t",
         imageSlider: [
             "/api/drive-image/1GSOTXoISz2rFR6EkmDvHxBIfFUORtEbn",
@@ -112,6 +119,7 @@ window.projectDatas2023 = [
     
     {
         ID: "awarness",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1IdGeXF-NW-qCASaBADevtkF6tbkKUeHA",
         imageSlider: [
             "/api/drive-image/16pjSFpnnaD22YTmS-d0og82Hysjx4U-N",
@@ -140,6 +148,7 @@ window.projectDatas2023 = [
 
     {
         ID: "awarness",
+        filter: ["skill-lab"],
         image: "/api/drive-image/18SzsvUWiZLGrbWF88WzU3WI7C00ksgih",
         imageSlider: [
             "/api/drive-image/15A6zVRjV5HB7rzqkdF0Z0t80j_y370PW",
