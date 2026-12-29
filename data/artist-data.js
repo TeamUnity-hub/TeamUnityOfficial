@@ -100,7 +100,7 @@ window.TEAM_DATA = [
  {
   name: "Syful Irfan. A",
   role: "Event Quardinator",
-  photo: "/api/drive-image/syful_TU.png",
+  photo: "/api/drive-image/1iJaiOBj5frS4otEuG3cr2hrBVjOzAUOf",
 
   skills: [
    { name: "parai", level: "lv3" },
