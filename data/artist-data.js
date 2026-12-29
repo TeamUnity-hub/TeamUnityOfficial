@@ -78,7 +78,7 @@ window.TEAM_DATA = [
       { name: "Marakkal", level: "lv3"},
      { name: "Content creator", level: "lv4" }
     ],
-    Discription: "A multidisciplinary artist skiled in trlk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3-8 years of experience across various art forms."
+    Discription: "A multidisciplinary artist skiled in trlk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3-8 years of experience across various art forms.",
   },
 
  {
@@ -92,9 +92,9 @@ window.TEAM_DATA = [
    { name: "parai", level: "lv1" },
    { name: "editing" , level: "lv2" },
    { name: "photo graphy", level: "lv1" },
-   { name: "street play" , level: "lv1" 
+   { name: "street play" , level: "lv1" }
    ],
-  Discriptiom: ""
+  Discriptiom: "",
  },
 
  {
@@ -109,7 +109,7 @@ window.TEAM_DATA = [
    { name: "Street play", level: "lv3" },
    ],
 
-  Description: ""
+  Description: "",
  },
 
  {
