@@ -762,7 +762,7 @@ button {
   align-items: center;
   gap: 12px;
   margin-bottom: 6px;
-  color: var(--paper);
+  color: transparent;
 }
 
 .footer-brand .brand-mark {
