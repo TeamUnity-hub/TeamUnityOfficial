@@ -172,7 +172,7 @@ window.TEAM_DATA = [
     { name: "Street play", level: "lv2" },
     { name: "mime", level: "lv2" },
     { name: "Sports", level: "lv2" },
-    { name: "Soft skills", level: "lv2 },
+    { name: "Soft skills", level: "lv2" },
      ],
 
   Description: "",
