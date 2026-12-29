@@ -762,11 +762,11 @@ button {
   align-items: center;
   gap: 12px;
   margin-bottom: 6px;
-  color: transparent;
+  color: var(--paper);
 }
 
 .footer-brand .brand-mark {
-  background: rgba(253, 253, 250, .08);
+  background: rgba(253, 253, 250, .00);
 }
 
 .footer-brand .brand-text small {
