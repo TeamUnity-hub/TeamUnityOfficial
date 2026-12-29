@@ -1027,10 +1027,10 @@ in maintaining a clean and healthy environment.`,
     {
         ID: "performance",
         filter: ["school", "skill-lab"],
-        image: "/api/drive-image/1uPBMBUBpZAluZyAwWymWpHixyzhMHQRV",
+        image: "/api/drive-image/1pcY8s4RSx676I2sZO-Zkf2nghUJvCUKH",
         imageSlider: [
             "/api/drive-image/1Z-NQoMlHS0YBTLqDu0PT-gtrGE-Y9dqy",
-            "/api/drive-image/1EGsAX781q1G1dWRR_bEEcrpqvSmlq0ON",
+            "/api/drive-image/1HCYPSU4utXc7gxx8ZAI7ZL95RiBDYzj1",
             "/api/drive-image/16ukuiwICsMYGbk5NSPLzafCV0dPrnvfU",
             "/api/drive-image/150-KfOQHgvyU2J-UnrEc4h9WrY2xE4PW",
         ],
