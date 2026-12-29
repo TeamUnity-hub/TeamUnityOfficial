@@ -1027,7 +1027,7 @@ in maintaining a clean and healthy environment.`,
     {
         ID: "performance",
         filter: ["school", "skill-lab"],
-        image: "/api/drive-image/1gWSev3bxBhkJCU57C-H3qzwIqDonMuLf",
+        image: "/api/drive-image/1uPBMBUBpZAluZyAwWymWpHixyzhMHQRV",
         imageSlider: [
             "/api/drive-image/1Z-NQoMlHS0YBTLqDu0PT-gtrGE-Y9dqy",
             "/api/drive-image/1EGsAX781q1G1dWRR_bEEcrpqvSmlq0ON",
