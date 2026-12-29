@@ -62,7 +62,7 @@ window.TEAM_DATA = [
   {
     name: "Ganesh",
     role: "Trainer",
-    photo: "src/artist_dashboard_pfl.png",
+    photo: "/api/drive-image/.png",
 
     skills: [
       { name: "Parai", level: "lv3" },
@@ -100,7 +100,7 @@ window.TEAM_DATA = [
  {
   name: "Syful Irfan. A",
   role: "Event Quardinator",
-  photo: "",
+  photo: "/api/drive-image/syful_TU.png",
 
   skills: [
    { name: "parai", level: "lv3" },
