@@ -39,7 +39,7 @@ window.EXPERIENCE_LEVELS = {
     label: "LV5 - Master",
     color: "#e8c35f"
   }
-"
+
 };
 
 
