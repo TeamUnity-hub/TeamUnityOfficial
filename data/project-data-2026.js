@@ -141,7 +141,7 @@ window.projectDatas2026 = [
 
     {
         ID: "awarness",
-        filter: "skill-lab",
+        filter: ["skill-lab"],
         image: "/api/drive-image/1vnREpRuYCrrHb2jSWnRiffpFTqwA06HV",
         imageSlider: [
             // "/api/drive-image/1IKru6BOAdsx_x7K8_ylYxlUfac5EUY98",
