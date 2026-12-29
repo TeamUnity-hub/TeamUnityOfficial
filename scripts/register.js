@@ -11,7 +11,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // IMPORTANT: Replace this with your actual deployed website URL.
 // Also add this URL to Supabase > Authentication > URL Configuration > Redirect URLs.
-const EMAIL_REDIRECT_URL = "https://teamunityofficial.vercel.app";
+const EMAIL_REDIRECT_URL = "https://teamunityofficial.vercel.app/login.html";
 
 /* =========================================================
    01. ELEMENT REFERENCES
