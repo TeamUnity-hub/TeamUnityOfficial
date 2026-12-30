@@ -58,128 +58,58 @@ window.EXPERIENCE_LEVELS = {
 */
 
 window.TEAM_DATA = [
-
-  {
-    name: "Ganesh",
-    role: "Trainer",
-    photo: "/api/drive-image/1pM9gbRs-pYBqaUEZys73O6hamTNVbCw7",
-
-    skills: [
-      { name: "Parai", level: "lv3" },
-      { name: "Oyil", level: "lv3" },
-      { name: "Karagam", level: "lv3" },
-      { name: "Mime", level: "lv3" },
-      { name: "Street Play", level: "lv3" },
-      { name: "Adzap", level: "lv3"},
-      { name: "Channel surfing", level: "lv3"},
-      { name: "Editing", level: "lv4"},
-      { name: "Portrait", level: "lv5"},
-      { name: "singing", level: "lv5"},
-      { name: "Marakkal", level: "lv3"},
-     { name: "Content creator", level: "lv4" }
-    ],
-    Discription: "A multidisciplinary artist skiled in trlk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3-8 years of experience across various art forms.",
-  },
-
  {
-  name: "Samar Sait. I",
-  role: "Work Cordinator",
-  photo: "",
+  name: "Ganesh. ",
+  photo: "/api/drive-image/1pM9gbRs-pYBqaUEZys73O6hamTNVbCw7",
+  role: "Trainer",
 
   skills: [
-   { name: "Oyil", level: "lv1" },
-   { name: "Mime", level: "lv1" },
-   { name: "parai", level: "lv1" },
-   { name: "editing" , level: "lv2" },
-   { name: "photo graphy", level: "lv1" },
-   { name: "street play" , level: "lv1" }
-   ],
-  Discriptiom: "",
- },
-
- {
-  name: "Syful Irfan. A",
-  role: "Event Quardinator",
-  photo: "/api/drive-image/1iJaiOBj5frS4otEuG3cr2hrBVjOzAUOf",
-
-  skills: [
-   { name: "parai", level: "lv3" },
-   { name: "Oyil" , level: "lv3" },
-   { name: "Mime", level: "lv3" },
-   { name: "Street play", level: "lv3" },
-   ],
-
-  Description: "",
- },
-
- {
-  name: "Ragavi. S",
-  role: "Props Management",
-  photo: "/api/drive-image/1tzVgp8VseTFUmN-C_fqIXoPsi2wF3rVr",
-
-  skills: [
-   { name: "Street play", level: "lv3" },
-   { name: "Mine", level: "lv2" },
-   { name: "Oyil", level: "lv3" },
-   { name: "Karagam", level: "lv3" },
-   { name: "Parai", level: "lv2" },
-   { name: "Marakkal", level: "lv2" },
-   { name: "Cordinator", level: "lv2" },
-   { name: "Leadership", level: "lv2" },
-   { name: "Adaptability", level: "lv3" },
-   { name: "Resource Management", level: "lv3" },
-   ],
-
-  Description: "",
- },
-
- {
-  name: "Sanjay. S",
-  role: "Social media handelling",
-  photo: "",
-
-  skills: [
-   { name: "Street play", level: "lv3" },
-   { name: "Mine", level: "lv3" },
-   { name: "Oyil", level: "lv3" },
-   { name: "Karagam", level: "lv3" },
-   { name: "Parai", level: "lv3" },
-   { name: "Marakkal", level: "lv3" },
-   { name: "Cordinator", level: "lv3" },
-   { name: "Leadership", level: "lv3" },
-   { name: "Adaptability", level: "lv3" },
-   { name: "Editing", level: "lv3" },
-   { name: "Comunication", level: "lv4" },
-   { name: "Adzap", level: "lv3" },
-   { name: "Channel surfing", level: "lv3" },
-   { name: "Resource Management", level: "lv5" },
-   { name: "Content creator", level: "lv3" },
+   { name:"parai", level:"lv4" },
+   { name:"oyil", level:"lv4" },
+   { name:"karagam", level:"lv4" },
+   { name:"mime", level:"lv4" },
+   { name:"street play", level:"lv4" },
+   { name:"adzap", level:"lv4" },
+   { name:"channel surfing", level:"lv4" },
+   { name:"editing", level:"lv4" },
+   { name:"portrait art", level:"lv4" },
+   { name:"singing", level:"lv4" },
+   { name:"marakkal", level:"lv4" },
+   { name:"event cordination", level:"lv4" },
+   { name:"content creation", level:"lv4" },
   ],
 
-   Description: "",
+  description: "A multidisciplinary artist skilled in traditional folk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3–8 years of experience across various art forms."
  },
 
  {
-  name: "Madhan. N",
-  role: "Communicator",
-  photo: "",
+  name: "Mani Pandian",
+  role:"Leader",
+  photo: "/api/drive-image/1qVK0Z14S1tsfxV9FKdgfOlDSBOgD4iaM",
 
-   skills: [
-    { name: "Oyil", level:"lv2" },
-    { name: "Parai", level: "lv1" },
-    { name: "Marakkal", level: "lv2" },
-    { name: "karagam", level: "lv1" },
-    { name: "Street play", level: "lv2" },
-    { name: "mime", level: "lv2" },
-    { name: "Sports", level: "lv2" },
-    { name: "Soft skills", level: "lv2" },
-     ],
+  skills: [
+   {name:"event management", level:"lv4"},
+   {name:"event cordination", level:"lv4"},
+   {name:"parai", level:"lv4"},
+   {name:"oyil", level:"lv4"},
+   {name:"street play", level:"lv4"},
+   {name:"mime", level:"lv4"},
+   {name:"karagam", level:"lv1"},
+   {name:"sila", level:"lv1"},
+   {name:"saataikuchi", level:"lv4"},
+   {name:"western dance", level:"lv4"},
+   {name:"silambam", level:"lv2"},
+   {name:"marakkal", level:"lv2"},
+   {name:"adzap", level:"lv2"},
+   {name:"channel surfing", level:"lv3"},
+  ],
 
-  Description: "",
+  description:"Team Lead of Team Unity, Social Worker, and Community Development Expert with 8 years of experience in the arts and community engagement. Successfully coordinated over 300 events and trained more than 1,000 young people, demonstrating strong leadership, event management, youth empowerment, and community development skills."
  },
 
- 
- 
+ {
+  name:"",
+ }
 /*
   {
     name: "",
