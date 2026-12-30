@@ -68,7 +68,7 @@ window.TEAM_DATA = [
    { name:"oyil", level:"lv4" },
    { name:"karagam", level:"lv4" },
    { name:"mime", level:"lv4" },
-   { name:"street play", level:"lv4" },
+   { name:"theater play", level:"lv4" },
    { name:"adzap", level:"lv4" },
    { name:"channel surfing", level:"lv4" },
    { name:"editing", level:"lv4" },
@@ -79,7 +79,7 @@ window.TEAM_DATA = [
    { name:"content creation", level:"lv4" },
   ],
 
-  description: "A multidisciplinary artist skilled in traditional folk arts, performing arts, portrait drawing, singing, video editing, mime, and street plays, with 3–8 years of experience across various art forms."
+  description: "A multidisciplinary artist skilled in traditional folk arts, performing arts, portrait drawing, singing, video editing, mime, and theater plays, with 3–8 years of experience across various art forms."
  },
 
  {
@@ -92,7 +92,7 @@ window.TEAM_DATA = [
    {name:"event cordination", level:"lv4"},
    {name:"parai", level:"lv4"},
    {name:"oyil", level:"lv4"},
-   {name:"street play", level:"lv4"},
+   {name:"theater play", level:"lv4"},
    {name:"mime", level:"lv4"},
    {name:"karagam", level:"lv1"},
    {name:"sila", level:"lv1"},
@@ -119,7 +119,7 @@ window.TEAM_DATA = [
     { name: "parai", level:"lv1"},
     { name: "editing", level:"lv2"},
     { name: "photography", level:"lv1"},
-    { name: "street play", level:"lv1"},
+    { name: "theater play", level:"lv1"},
    ],
   description: ""
  },
@@ -134,7 +134,7 @@ window.TEAM_DATA = [
     { name: "parai", level:"lv4"},
     { name: "oyil", level:"lv4"},
     { name: "mime", level:"lv4"},
-    { name: "street play", level:"lv4"},
+    { name: "theater play", level:"lv4"},
     { name: "adzap", level:"lv4"},
     { name: "channel surfing", level:"lv4"},
     { name: "event cordination", level:"lv4"},
@@ -149,7 +149,7 @@ window.TEAM_DATA = [
 
   skills:
    [
-    { name:"street play", level:"lv4" },
+    { name:"theater play", level:"lv4" },
     { name:"mime", level:"lv2" },
     { name:"oyil", level:"lv4" },
     { name:"karagam", level:"lv4" },
@@ -166,7 +166,7 @@ window.TEAM_DATA = [
 
   skills: 
    [
-    { name:"street play", level:"lv4" },
+    { name:"theater play", level:"lv4" },
     { name:"mime", level:"lv4" },
     { name:"oyil", level:"lv4" },
     { name:"karagam", level:"lv4" },
@@ -179,6 +179,74 @@ window.TEAM_DATA = [
     { name:"channel surfing", level:"lv4" },
     { name:"content creation", level:"lv4" },
    ],
+
+  description: ""
+ },
+
+ {
+  name: "Madhan. N",
+  role:"Artist",
+  photo:"/api/drive-image/",
+
+  skills:
+   [
+    { name: "oyil", level: "lv2" },
+    { name: "parai", level: "lv1" },
+    { name: "marakkal", level: "lv2" },
+    { name: "karagam", level: "lv1" },
+    { name: "theater play", level: "lv2" },
+    { name: "mime", level: "lv2" },
+    { name: "sports", level: "lv2" },
+    { name: "soft skills", level: "lv2" },
+   ],
+
+  description: ""
+ },
+
+ {
+  name:"",
+  skills:"",
+  role:"",
+
+  skills: 
+   [
+    { name: "leadership", level: "lv4" },
+    { name: "theater play", level: "lv4" },
+   ],
+
+  description: ""
+ },
+
+ {
+  name: "",
+  role:"",
+  photo: "",
+
+  skills: 
+   [
+    { name: "mime", level: "lv4" },
+    { name: "mono act", level: "lv4" },
+    { name: "theater play", level: "lv4" },
+    { name: "observation", level: "lv1" },
+    { name: "active listener", level: "lv1" },
+    { name: "counselling skills", level: "lv1" },
+    { name: "community skills", level: "lv1" },
+   ],
+ },
+
+ {
+  name: "Kumudha. M",
+  photo: "/api/drive-image/",
+  role:"Trainer",
+
+  skills: [
+   { name: "oyil", level: "lv4" },
+   { name: "parai", level: "lv2" },
+   { name: "karagam", level: "lv4" },
+   { name: "marakkal", level: "lv1" },
+   { name: "communication", level: "lv3" },
+   { name: "leadership", level: "lv4" },
+  ],
 
   description: ""
  },
