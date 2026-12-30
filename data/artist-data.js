@@ -62,7 +62,7 @@ window.TEAM_DATA = [
   {
     name: "Ganesh",
     role: "Trainer",
-    photo: "/api/drive-image/.png",
+    photo: "/api/drive-image/1pM9gbRs-pYBqaUEZys73O6hamTNVbCw7",
 
     skills: [
       { name: "Parai", level: "lv3" },
@@ -115,7 +115,7 @@ window.TEAM_DATA = [
  {
   name: "Ragavi. S",
   role: "Props Management",
-  photo: "",
+  photo: "/api/drive-image/1tzVgp8VseTFUmN-C_fqIXoPsi2wF3rVr",
 
   skills: [
    { name: "Street play", level: "lv3" },
