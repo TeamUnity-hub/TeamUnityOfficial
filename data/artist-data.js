@@ -145,7 +145,7 @@ window.TEAM_DATA = [
  {
   name:"Ragavi. S",
   role:"Trainer",
-  photo:"/api/drive-image/",
+  photo:"/api/drive-image/1tzVgp8VseTFUmN-C_fqIXoPsi2wF3rVr",
 
   skills:
    [
