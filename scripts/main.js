@@ -1,4 +1,3 @@
-
 /*
 =====================================================
  TEAM UNITY - MAIN JAVASCRIPT
@@ -308,8 +307,6 @@ async function initializeIndexProfilePhoto() {
             "sb_publishable_H-4gXUeQfeoGgGJ3NUUFRg_lc3mPVlI";
 
 
-        // Same authentication storage as dashboard.
-
         const authStorage = {
 
             getItem: async key =>
@@ -361,8 +358,6 @@ async function initializeIndexProfilePhoto() {
         );
 
 
-        // Retrieve authenticated user.
-
         const {
             data: { user },
             error: userError
@@ -398,8 +393,6 @@ async function initializeIndexProfilePhoto() {
         }
 
 
-        // Generate signed URL from private bucket.
-
         const {
             data,
             error
@@ -427,8 +420,6 @@ async function initializeIndexProfilePhoto() {
 
         console.log("TEAM UNITY: Profile photo loaded.");
 
-
-        // Listen for authentication changes.
 
         supabase.auth.onAuthStateChange(async (event, session) => {
 
@@ -740,8 +731,8 @@ function initTrainerPopup() {
 
 
 // =====================================================
-// TEAM UNITY - AUTOMATIC ANNOUNCEMENT SLIDER
-// AUTO CHANGE EVERY 15 SECONDS
+// TEAM UNITY - INFINITE ANNOUNCEMENT SLIDER
+// REPEATS EVERY 15 SECONDS UNTIL USER CLOSES
 // =====================================================
 
 function initAnnouncementPopups() {
@@ -749,16 +740,13 @@ function initAnnouncementPopups() {
 
     // ==========================================
     // ANNOUNCEMENT IMAGE LIST
-    // ADD YOUR PNG/JPG IMAGES HERE
     // ==========================================
 
     const ANNOUNCEMENTS = [
 
-        // ⭐ ADD YOUR ANNOUNCEMENT PNG HERE
-
         "src/announcement-1.jpeg",
 
-        // ADD MORE IMAGES BELOW:
+        // Add more announcements below:
 
         // "src/announcement-2.png",
         // "src/announcement-3.png",
@@ -791,8 +779,6 @@ function initAnnouncementPopups() {
     );
 
 
-    // Check required HTML elements.
-
     if (!overlay || !image || !closeButton) {
 
         console.warn(
@@ -812,12 +798,16 @@ function initAnnouncementPopups() {
 
     let slideTimer = null;
 
+    let isClosed = false;
+
 
     // ==========================================
-    // CLOSE ALL ANNOUNCEMENTS
+    // CLOSE ANNOUNCEMENTS
     // ==========================================
 
     function closeAnnouncements() {
+
+        isClosed = true;
 
         clearTimeout(slideTimer);
 
@@ -830,7 +820,7 @@ function initAnnouncementPopups() {
         document.body.style.overflow = "";
 
         console.log(
-            "TEAM UNITY: All announcements completed."
+            "TEAM UNITY: Announcements closed by user."
         );
 
     }
@@ -842,29 +832,23 @@ function initAnnouncementPopups() {
 
     function showAnnouncement(index) {
 
+        if (isClosed || ANNOUNCEMENTS.length === 0) return;
+
         clearTimeout(slideTimer);
 
 
-        // Stop when all announcements are finished.
+        // INFINITE LOOP:
+        // Return to the first image after the last.
 
-        if (index >= ANNOUNCEMENTS.length) {
-
-            closeAnnouncements();
-
-            return;
-
-        }
+        currentIndex = index % ANNOUNCEMENTS.length;
 
 
-        currentIndex = index;
-
-
-        // Load announcement image.
+        // Load current image.
 
         image.src = ANNOUNCEMENTS[currentIndex];
 
 
-        // Show popup.
+        // Display popup.
 
         overlay.classList.add("active");
 
@@ -873,11 +857,13 @@ function initAnnouncementPopups() {
 
         console.log(
             "TEAM UNITY: Showing announcement",
-            currentIndex + 1
+            currentIndex + 1,
+            "of",
+            ANNOUNCEMENTS.length
         );
 
 
-        // Automatically switch after 15 seconds.
+        // Automatically display the next image.
 
         slideTimer = setTimeout(() => {
 
@@ -889,24 +875,13 @@ function initAnnouncementPopups() {
 
 
     // ==========================================
-    // NEXT ANNOUNCEMENT
-    // ==========================================
-
-    function nextAnnouncement() {
-
-        showAnnouncement(currentIndex + 1);
-
-    }
-
-
-    // ==========================================
     // CLOSE BUTTON
-    // SKIP TO NEXT ANNOUNCEMENT
+    // CLOSE ALL ANNOUNCEMENTS
     // ==========================================
 
     closeButton.addEventListener("click", () => {
 
-        nextAnnouncement();
+        closeAnnouncements();
 
     });
 
@@ -922,7 +897,7 @@ function initAnnouncementPopups() {
             overlay.classList.contains("active")
         ) {
 
-            nextAnnouncement();
+            closeAnnouncements();
 
         }
 
@@ -939,7 +914,9 @@ function initAnnouncementPopups() {
 
     } else {
 
-        closeAnnouncements();
+        console.log(
+            "TEAM UNITY: No announcements configured."
+        );
 
     }
 
