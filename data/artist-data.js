@@ -315,6 +315,7 @@ window.TEAM_DATA = [
     { name: "active listner", level: "lv1" },
     { name: "3D modelling & animaton", level: "lv2" },
     { name: "technical skills", level: "lv2" },
+    { name: "photo editing", level: "lv1" }
    ],
   
   
