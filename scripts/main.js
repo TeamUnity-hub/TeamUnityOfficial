@@ -745,6 +745,8 @@ function initAnnouncementPopups() {
     const ANNOUNCEMENTS = [
 
         "src/announcement-1.jpeg",
+        "src/announcement-2.jpeg",
+        "src/announcement-3.jpeg"
 
         // Add more announcements below:
 
@@ -759,7 +761,7 @@ function initAnnouncementPopups() {
     // SLIDE SETTINGS
     // ==========================================
 
-    const SLIDE_DURATION = 15000;
+    const SLIDE_DURATION = 10000;
 
 
     // ==========================================
