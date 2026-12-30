@@ -45,6 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+// ==========================================
+// ANNOUNCEMENT POPUP SYSTEM
+// ==========================================
+
+initAnnouncementPopups();
+
         });
 
     }
@@ -587,5 +593,135 @@ function initTrainerPopup() {
         }
 
     });
+
+}
+
+// =====================================================
+// TEAM UNITY - SEQUENTIAL ANNOUNCEMENT POPUPS
+// =====================================================
+
+function initAnnouncementPopups() {
+
+    const overlay =
+        document.getElementById("announcementOverlay");
+
+    const popup1 =
+        document.getElementById("announcementPopup1");
+
+    const popup2 =
+        document.getElementById("announcementPopup2");
+
+    const close1 =
+        document.getElementById("closeAnnouncement1");
+
+    const close2 =
+        document.getElementById("closeAnnouncement2");
+
+
+    // Check required elements
+
+    if (
+        !overlay ||
+        !popup1 ||
+        !popup2 ||
+        !close1 ||
+        !close2
+    ) {
+        console.warn(
+            "TEAM UNITY: Announcement popup elements missing."
+        );
+
+        return;
+    }
+
+
+    // SHOW FIRST POPUP
+
+    function showFirstPopup() {
+
+        popup1.hidden = false;
+        popup2.hidden = true;
+
+        overlay.classList.add("active");
+
+    }
+
+
+    // SHOW SECOND POPUP
+
+    function showSecondPopup() {
+
+        popup1.hidden = true;
+        popup2.hidden = false;
+
+        overlay.classList.add("active");
+
+    }
+
+
+    // CLOSE ALL POPUPS
+
+    function closeAllPopups() {
+
+        overlay.classList.remove("active");
+
+        popup1.hidden = false;
+        popup2.hidden = true;
+
+    }
+
+
+    // FIRST CLOSE BUTTON
+    // Closing first opens second.
+
+    close1.addEventListener("click", () => {
+
+        showSecondPopup();
+
+    });
+
+
+    // SECOND CLOSE BUTTON
+    // Closing second ends the popup sequence.
+
+    close2.addEventListener("click", () => {
+
+        closeAllPopups();
+
+    });
+
+
+    // ESCAPE KEY SUPPORT
+
+    document.addEventListener("keydown", event => {
+
+        if (!overlay.classList.contains("active")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+
+            if (!popup1.hidden) {
+
+                showSecondPopup();
+
+            } else {
+
+                closeAllPopups();
+
+            }
+
+        }
+
+    });
+
+
+    // START POPUP SEQUENCE WHEN PAGE LOADS
+
+    showFirstPopup();
+
+    console.log(
+        "TEAM UNITY: Announcement popup sequence initialized."
+    );
 
 }
