@@ -125,13 +125,13 @@ window.TEAM_DATA = [
  },
 
  {
-  name: "",
-  role: "",
+  name: "Syful Irfan. A",
+  role: "Trainer",
   photo: "/api/drive-image/1iJaiOBj5frS4otEuG3cr2hrBVjOzAUOf",
 
   skills: 
    [
-    { name: "parai", level:"lv"},
+    { name: "parai", level:"lv4"},
     { name: "oyil", level:"lv4"},
     { name: "mime", level:"lv4"},
     { name: "street play", level:"lv4"},
@@ -140,6 +140,47 @@ window.TEAM_DATA = [
     { name: "event cordination", level:"lv4"},
     { name: "event management", level:"lv4"},
    ],
+ },
+
+ {
+  name:"Ragavi. S",
+  role:"Trainer",
+  photo:"/api/drive-image/",
+
+  skills:
+   [
+    { name:"street play", level:"lv4" },
+    { name:"mime", level:"lv2" },
+    { name:"oyil", level:"lv4" },
+    { name:"karagam", level:"lv4" },
+    { name:"parai", level:"lv2" },
+    { name:"marakkal", level:"lv2" },
+    { name:"event cordination", level:"lv2" },
+   ],
+ },
+
+ {
+  name:"Sanjay. S",
+  role:"Trainer",
+  photo:"/api/drive-image/",
+
+  skills: 
+   [
+    { name:"street play", level:"lv4" },
+    { name:"mime", level:"lv4" },
+    { name:"oyil", level:"lv4" },
+    { name:"karagam", level:"lv4" },
+    { name:"parai", level:"lv4" },
+    { name:"marakkal", level:"lv4" },
+    { name:"event cordination", level:"lv4" },
+    { name:"editing", level:"lv4" },
+    { name:"communication", level:"lv4" },
+    { name:"adzap", level:"lv4" },
+    { name:"channel surfing", level:"lv4" },
+    { name:"content creation", level:"lv4" },
+   ],
+
+  description: ""
  },
 /*
   {
