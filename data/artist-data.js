@@ -206,7 +206,7 @@ window.TEAM_DATA = [
 
  {
   name:"sanjay",
-  picture:"/api/drive-image/",
+  photo:"/api/drive-image/",
   role:"Trainer",
 
   skills: 
