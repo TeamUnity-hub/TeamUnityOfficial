@@ -850,7 +850,7 @@ function initAnnouncementPopups() {
 
         // Load thanks image.
 
-        thanksImage.src = "src/thanks.png";
+        thanksImage.src = "src/thank.jpeg";
 
 
         // Show second popup.
