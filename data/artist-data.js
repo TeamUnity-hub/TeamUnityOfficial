@@ -198,7 +198,7 @@ window.TEAM_DATA = [
     { name: "theater play", level: "lv2" },
     { name: "mime", level: "lv2" },
     { name: "sports", level: "lv2" },
-    { name: "soft skills", level: "lv2" },
+    { name: "technical skills", level: "lv2" },
    ],
 
   description: ""
@@ -294,6 +294,30 @@ window.TEAM_DATA = [
     { name: "event management", level: "lv4"},
     { name: "event co-ordination", level: "lv4"}
    ],
+ },
+
+ {
+  name: "John Joseph. I",
+  role: "Trainer",
+  photo: "",
+
+  skills: 
+   [
+    { name: "parai", level: "Lv2" },
+    { name: "Oyil", level: "Lv3" },
+    { name: "karagam", level: "lv1" },
+    { name: "mime", level: "lv4" },
+    { name: "theater play", level: "lv2" },
+    { name: "adzap", level: "lv1" },
+    { name: "potrait art", level: "lv4" },
+    { name: "crafts", level: "lv3" },
+    { name: "coding", level: "lv4" },
+    { name: "active listner", level: "lv1" },
+    { name: "3D modelling & animaton", level: "lv2" },
+    { name: "technical skills", level: "lv2" },
+   ],
+  
+  
  },
 /*
   {
