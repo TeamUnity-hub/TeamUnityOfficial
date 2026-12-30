@@ -1,3 +1,4 @@
+
 /*
 =====================================================
  TEAM UNITY - MAIN JAVASCRIPT
@@ -228,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
-    // ANNOUNCEMENT POPUP SYSTEM
+    // ANNOUNCEMENT + THANK YOU POPUPS
     // ==========================================
 
     initAnnouncementPopups();
@@ -731,8 +732,9 @@ function initTrainerPopup() {
 
 
 // =====================================================
-// TEAM UNITY - INFINITE ANNOUNCEMENT SLIDER
-// REPEATS EVERY 15 SECONDS UNTIL USER CLOSES
+// TEAM UNITY - ANNOUNCEMENT + THANK YOU POPUPS
+// INFINITE ANNOUNCEMENT LOOP
+// THANKS POPUP AFTER MANUAL CLOSE
 // =====================================================
 
 function initAnnouncementPopups() {
@@ -746,9 +748,9 @@ function initAnnouncementPopups() {
 
         "src/announcement-1.jpeg",
         "src/announcement-2.jpeg",
-        "src/announcement-3.jpeg"
+        "src/announcement-3.jpeg",
 
-        // Add more announcements below:
+        // Add more images below:
 
         // "src/announcement-2.png",
         // "src/announcement-3.png",
@@ -758,14 +760,14 @@ function initAnnouncementPopups() {
 
 
     // ==========================================
-    // SLIDE SETTINGS
+    // SETTINGS
     // ==========================================
 
-    const SLIDE_DURATION = 10000;
+    const SLIDE_DURATION = 15000;
 
 
     // ==========================================
-    // HTML ELEMENTS
+    // ANNOUNCEMENT HTML ELEMENTS
     // ==========================================
 
     const overlay = document.getElementById(
@@ -781,6 +783,27 @@ function initAnnouncementPopups() {
     );
 
 
+    // ==========================================
+    // THANK YOU HTML ELEMENTS
+    // ==========================================
+
+    const thanksOverlay = document.getElementById(
+        "thanksOverlay"
+    );
+
+    const thanksImage = document.getElementById(
+        "thanksImage"
+    );
+
+    const closeThanks = document.getElementById(
+        "closeThanks"
+    );
+
+
+    // ==========================================
+    // VALIDATION
+    // ==========================================
+
     if (!overlay || !image || !closeButton) {
 
         console.warn(
@@ -791,39 +814,112 @@ function initAnnouncementPopups() {
 
     }
 
+    if (!thanksOverlay || !thanksImage || !closeThanks) {
+
+        console.warn(
+            "TEAM UNITY: Thank you popup HTML elements missing."
+        );
+
+    }
+
 
     // ==========================================
-    // ANNOUNCEMENT STATE
+    // STATE
     // ==========================================
 
     let currentIndex = 0;
 
     let slideTimer = null;
 
-    let isClosed = false;
+    let announcementsClosed = false;
 
 
     // ==========================================
-    // CLOSE ANNOUNCEMENTS
+    // SHOW THANK YOU POPUP
+    // ==========================================
+
+    function showThanksPopup() {
+
+        if (!thanksOverlay || !thanksImage || !closeThanks) {
+
+            document.body.style.overflow = "";
+
+            return;
+
+        }
+
+        // Load thanks image.
+
+        thanksImage.src = "src/thanks.png";
+
+
+        // Show second popup.
+
+        thanksOverlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+
+        console.log(
+            "TEAM UNITY: Thank you popup displayed."
+        );
+
+    }
+
+
+    // ==========================================
+    // CLOSE THANK YOU POPUP
+    // ==========================================
+
+    function closeThanksPopup() {
+
+        if (!thanksOverlay) return;
+
+        thanksOverlay.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+
+        console.log(
+            "TEAM UNITY: Thank you popup closed."
+        );
+
+    }
+
+
+    // ==========================================
+    // CLOSE ANNOUNCEMENT AND SHOW THANKS
     // ==========================================
 
     function closeAnnouncements() {
 
-        isClosed = true;
+        if (announcementsClosed) return;
+
+        announcementsClosed = true;
+
+
+        // Stop automatic slider.
 
         clearTimeout(slideTimer);
 
         slideTimer = null;
 
+
+        // Hide announcement popup.
+
         overlay.classList.remove("active");
 
         image.removeAttribute("src");
 
-        document.body.style.overflow = "";
 
         console.log(
-            "TEAM UNITY: Announcements closed by user."
+            "TEAM UNITY: Announcements manually closed."
         );
+
+
+        // Show second popup.
+
+        showThanksPopup();
 
     }
 
@@ -834,23 +930,26 @@ function initAnnouncementPopups() {
 
     function showAnnouncement(index) {
 
-        if (isClosed || ANNOUNCEMENTS.length === 0) return;
+        if (
+            announcementsClosed ||
+            ANNOUNCEMENTS.length === 0
+        ) return;
+
 
         clearTimeout(slideTimer);
 
 
-        // INFINITE LOOP:
-        // Return to the first image after the last.
+        // Infinite loop.
 
         currentIndex = index % ANNOUNCEMENTS.length;
 
 
-        // Load current image.
+        // Load image.
 
         image.src = ANNOUNCEMENTS[currentIndex];
 
 
-        // Display popup.
+        // Show announcement.
 
         overlay.classList.add("active");
 
@@ -865,7 +964,7 @@ function initAnnouncementPopups() {
         );
 
 
-        // Automatically display the next image.
+        // Automatically show next image.
 
         slideTimer = setTimeout(() => {
 
@@ -877,8 +976,7 @@ function initAnnouncementPopups() {
 
 
     // ==========================================
-    // CLOSE BUTTON
-    // CLOSE ALL ANNOUNCEMENTS
+    // FIRST POPUP CLOSE BUTTON
     // ==========================================
 
     closeButton.addEventListener("click", () => {
@@ -889,17 +987,67 @@ function initAnnouncementPopups() {
 
 
     // ==========================================
+    // SECOND POPUP CLOSE BUTTON
+    // ==========================================
+
+    if (closeThanks) {
+
+        closeThanks.addEventListener("click", () => {
+
+            closeThanksPopup();
+
+        });
+
+    }
+
+
+    // ==========================================
+    // THANKS POPUP BACKDROP CLOSE
+    // ==========================================
+
+    if (thanksOverlay) {
+
+        thanksOverlay.addEventListener("click", event => {
+
+            if (event.target === thanksOverlay) {
+
+                closeThanksPopup();
+
+            }
+
+        });
+
+    }
+
+
+    // ==========================================
     // ESCAPE KEY SUPPORT
     // ==========================================
 
     document.addEventListener("keydown", event => {
 
-        if (
-            event.key === "Escape" &&
-            overlay.classList.contains("active")
-        ) {
+        if (event.key !== "Escape") return;
+
+
+        // First popup closes and opens thanks popup.
+
+        if (overlay.classList.contains("active")) {
 
             closeAnnouncements();
+
+            return;
+
+        }
+
+
+        // Second popup closes normally.
+
+        if (
+            thanksOverlay &&
+            thanksOverlay.classList.contains("active")
+        ) {
+
+            closeThanksPopup();
 
         }
 
