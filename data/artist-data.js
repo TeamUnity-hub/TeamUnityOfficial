@@ -108,8 +108,39 @@ window.TEAM_DATA = [
  },
 
  {
-  name:"",
- }
+  name:"Samar Sait. I",
+  photo:"/api/drive-image/",
+  role:"Artist",
+
+  skills:
+   [
+    { name: "oyil", level:"lv1"},
+    { name: "mime", level:"lv1"},
+    { name: "parai", level:"lv1"},
+    { name: "editing", level:"lv2"},
+    { name: "photography", level:"lv1"},
+    { name: "street play", level:"lv1"},
+   ],
+  description: ""
+ },
+
+ {
+  name: "",
+  role: "",
+  photo: "/api/drive-image/1iJaiOBj5frS4otEuG3cr2hrBVjOzAUOf",
+
+  skills: 
+   [
+    { name: "parai", level:"lv"},
+    { name: "oyil", level:"lv4"},
+    { name: "mime", level:"lv4"},
+    { name: "street play", level:"lv4"},
+    { name: "adzap", level:"lv4"},
+    { name: "channel surfing", level:"lv4"},
+    { name: "event cordination", level:"lv4"},
+    { name: "event management", level:"lv4"},
+   ],
+ },
 /*
   {
     name: "",
