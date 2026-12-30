@@ -101,7 +101,7 @@ window.TEAM_DATA = [
    {name:"silambam", level:"lv2"},
    {name:"marakkal", level:"lv2"},
    {name:"adzap", level:"lv2"},
-   {name:"channel surfing", level:"lv3"},
+   {name:"channel surfing", level:"lv2"},
   ],
 
   description:"Team Lead of Team Unity, Social Worker, and Community Development Expert with 8 years of experience in the arts and community engagement. Successfully coordinated over 300 events and trained more than 1,000 young people, demonstrating strong leadership, event management, youth empowerment, and community development skills."
