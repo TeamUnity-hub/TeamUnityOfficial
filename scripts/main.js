@@ -1,4 +1,16 @@
 
+/*
+=====================================================
+ TEAM UNITY - MAIN JAVASCRIPT
+ COMPLETE WEBSITE FUNCTIONALITY
+=====================================================
+*/
+
+
+// =====================================================
+// DOM INITIALIZATION
+// =====================================================
+
 document.addEventListener("DOMContentLoaded", () => {
 
     console.log("TEAM UNITY: Main JS loaded.");
@@ -44,9 +56,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 menuBtn.setAttribute("aria-expanded", "false");
 
             }
+
         });
 
     }
+
 
     // ==========================================
     // HERO SLIDER
@@ -69,21 +83,37 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!slides.length) return;
 
             if (index >= slides.length) {
+
                 currentSlide = 0;
+
             } else if (index < 0) {
+
                 currentSlide = slides.length - 1;
+
             } else {
+
                 currentSlide = index;
+
             }
 
             slides.forEach((slide, i) => {
-                slide.classList.toggle("active", i === currentSlide);
+
+                slide.classList.toggle(
+                    "active",
+                    i === currentSlide
+                );
+
             });
 
             if (dotsContainer) {
 
                 dotsContainer.querySelectorAll(".dot").forEach((dot, i) => {
-                    dot.classList.toggle("active", i === currentSlide);
+
+                    dot.classList.toggle(
+                        "active",
+                        i === currentSlide
+                    );
+
                 });
 
             }
@@ -97,20 +127,26 @@ document.addEventListener("DOMContentLoaded", () => {
             clearInterval(slideInterval);
 
             slideInterval = setInterval(() => {
+
                 showSlide(currentSlide + 1);
+
             }, 5000);
 
         }
 
         function restartSlider() {
+
             clearInterval(slideInterval);
             startSlider();
+
         }
 
         nextSlide?.addEventListener("click", event => {
 
             event.preventDefault();
+
             showSlide(currentSlide + 1);
+
             restartSlider();
 
         });
@@ -118,7 +154,9 @@ document.addEventListener("DOMContentLoaded", () => {
         prevSlide?.addEventListener("click", event => {
 
             event.preventDefault();
+
             showSlide(currentSlide - 1);
+
             restartSlider();
 
         });
@@ -128,7 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
             dot.addEventListener("click", event => {
 
                 event.preventDefault();
+
                 showSlide(index);
+
                 restartSlider();
 
             });
@@ -140,6 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
     // ==========================================
     // YEAR TABS
     // ==========================================
@@ -149,16 +190,22 @@ document.addEventListener("DOMContentLoaded", () => {
         tab.addEventListener("click", () => {
 
             document.querySelectorAll(".year-tab").forEach(item => {
+
                 item.classList.remove("active");
+
             });
 
             tab.classList.add("active");
 
-            console.log("TEAM UNITY: Selected year:", tab.dataset.year);
+            console.log(
+                "TEAM UNITY: Selected year:",
+                tab.dataset.year
+            );
 
         });
 
     });
+
 
     // ==========================================
     // PROFILE PHOTO
@@ -166,11 +213,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initializeIndexProfilePhoto();
 
+
     // ==========================================
     // LOGIN POPUP
     // ==========================================
 
     initLoginPopup();
+
 
     // ==========================================
     // TRAINER REGISTRATION POPUP
@@ -178,11 +227,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initTrainerPopup();
 
-    
+
     // ==========================================
     // ANNOUNCEMENT POPUP SYSTEM
     // ==========================================
-    
+
     initAnnouncementPopups();
 
 });
@@ -195,57 +244,79 @@ document.addEventListener("DOMContentLoaded", () => {
 async function initializeIndexProfilePhoto() {
 
     const photo = document.getElementById("indexProfilePhoto");
-    const defaultIcon = document.getElementById("indexDefaultProfileIcon");
+
+    const defaultIcon = document.getElementById(
+        "indexDefaultProfileIcon"
+    );
 
     if (!photo || !defaultIcon) return;
+
 
     function showDefault() {
 
         photo.removeAttribute("src");
+
         photo.hidden = true;
+
         defaultIcon.hidden = false;
 
     }
 
+
     function showPhoto(url) {
 
         photo.onload = () => {
+
             photo.hidden = false;
+
             defaultIcon.hidden = true;
+
         };
 
         photo.onerror = () => {
+
             showDefault();
+
         };
 
         photo.src = url;
 
     }
 
+
     showDefault();
+
 
     try {
 
         if (!window.supabase || !window.supabase.createClient) {
 
-            console.error("TEAM UNITY: Supabase library not loaded.");
+            console.error(
+                "TEAM UNITY: Supabase library not loaded."
+            );
+
             return;
 
         }
 
+
         const SUPABASE_URL =
             "https://ffegqcsfisybpozknigr.supabase.co";
 
+
         const SUPABASE_ANON_KEY =
             "sb_publishable_H-4gXUeQfeoGgGJ3NUUFRg_lc3mPVlI";
+
 
         // Same authentication storage as dashboard.
 
         const authStorage = {
 
             getItem: async key =>
+
                 localStorage.getItem(key) ??
                 sessionStorage.getItem(key),
+
 
             setItem: async (key, value) => {
 
@@ -264,14 +335,17 @@ async function initializeIndexProfilePhoto() {
 
             },
 
+
             removeItem: async key => {
 
                 localStorage.removeItem(key);
+
                 sessionStorage.removeItem(key);
 
             }
 
         };
+
 
         const supabase = window.supabase.createClient(
             SUPABASE_URL,
@@ -286,6 +360,7 @@ async function initializeIndexProfilePhoto() {
             }
         );
 
+
         // Retrieve authenticated user.
 
         const {
@@ -293,25 +368,35 @@ async function initializeIndexProfilePhoto() {
             error: userError
         } = await supabase.auth.getUser();
 
+
         if (userError || !user) {
 
             showDefault();
 
-            console.log("TEAM UNITY: No authenticated profile photo.");
+            console.log(
+                "TEAM UNITY: No authenticated profile photo."
+            );
+
             return;
 
         }
 
+
         const path = user.user_metadata?.profile_photo_path;
+
 
         if (!path) {
 
             showDefault();
 
-            console.log("TEAM UNITY: User has no profile photo.");
+            console.log(
+                "TEAM UNITY: User has no profile photo."
+            );
+
             return;
 
         }
+
 
         // Generate signed URL from private bucket.
 
@@ -322,6 +407,7 @@ async function initializeIndexProfilePhoto() {
             .from("profile-photos")
             .createSignedUrl(path, 60 * 60);
 
+
         if (error || !data?.signedUrl) {
 
             console.error(
@@ -330,13 +416,17 @@ async function initializeIndexProfilePhoto() {
             );
 
             showDefault();
+
             return;
 
         }
 
+
         showPhoto(data.signedUrl);
 
+
         console.log("TEAM UNITY: Profile photo loaded.");
+
 
         // Listen for authentication changes.
 
@@ -345,9 +435,11 @@ async function initializeIndexProfilePhoto() {
             if (event === "SIGNED_OUT" || !session?.user) {
 
                 showDefault();
+
                 return;
 
             }
+
 
             if (
                 event === "USER_UPDATED" ||
@@ -358,12 +450,15 @@ async function initializeIndexProfilePhoto() {
                 const updatedPath =
                     session.user.user_metadata?.profile_photo_path;
 
+
                 if (!updatedPath) {
 
                     showDefault();
+
                     return;
 
                 }
+
 
                 const {
                     data: refreshedPhoto,
@@ -372,12 +467,15 @@ async function initializeIndexProfilePhoto() {
                     .from("profile-photos")
                     .createSignedUrl(updatedPath, 60 * 60);
 
+
                 if (refreshError || !refreshedPhoto?.signedUrl) {
 
                     showDefault();
+
                     return;
 
                 }
+
 
                 showPhoto(refreshedPhoto.signedUrl);
 
@@ -406,9 +504,13 @@ async function initializeIndexProfilePhoto() {
 function initLoginPopup() {
 
     const loginButtons = document.querySelectorAll("[data-login]");
+
     const loginOverlay = document.getElementById("loginOverlay");
+
     const closeLogin = document.getElementById("closeLogin");
+
     const loginFrame = document.getElementById("loginFrame");
+
 
     if (
         !loginButtons.length ||
@@ -416,6 +518,7 @@ function initLoginPopup() {
         !closeLogin ||
         !loginFrame
     ) return;
+
 
     function isLoggedIn() {
 
@@ -426,9 +529,11 @@ function initLoginPopup() {
 
     }
 
+
     function openPopup() {
 
         loginOverlay.classList.add("active");
+
         document.body.style.overflow = "hidden";
 
         loginFrame.src = isLoggedIn()
@@ -437,33 +542,42 @@ function initLoginPopup() {
 
     }
 
+
     function closePopup() {
 
         loginOverlay.classList.remove("active");
+
         document.body.style.overflow = "";
 
     }
+
 
     loginButtons.forEach(button => {
 
         button.addEventListener("click", event => {
 
             event.preventDefault();
+
             openPopup();
 
         });
 
     });
 
+
     closeLogin.addEventListener("click", closePopup);
+
 
     loginOverlay.addEventListener("click", event => {
 
         if (event.target === loginOverlay) {
+
             closePopup();
+
         }
 
     });
+
 
     document.addEventListener("keydown", event => {
 
@@ -471,29 +585,39 @@ function initLoginPopup() {
             event.key === "Escape" &&
             loginOverlay.classList.contains("active")
         ) {
+
             closePopup();
+
         }
 
     });
+
 
     window.addEventListener("message", event => {
 
         if (event.origin !== window.location.origin) return;
 
+
         if (event.data?.type === "TEAM_UNITY_LOGOUT") {
 
             loginFrame.src = "login.html";
+
             return;
 
         }
 
+
         if (event.data?.type !== "TEAM_UNITY_AUTH_SUCCESS") return;
+
 
         const destination =
             event.data.destination || "dashboard.html";
 
+
         loginOverlay.classList.add("active");
+
         document.body.style.overflow = "hidden";
+
         loginFrame.src = destination;
 
     });
@@ -508,9 +632,13 @@ function initLoginPopup() {
 function initTrainerPopup() {
 
     const trainerButtons = document.querySelectorAll("[data-trainer]");
+
     const trainerOverlay = document.getElementById("trainerOverlay");
+
     const closeTrainer = document.getElementById("closeTrainer");
+
     const trainerFrame = document.getElementById("trainerFrame");
+
 
     if (
         !trainerButtons.length ||
@@ -519,29 +647,35 @@ function initTrainerPopup() {
         !trainerFrame
     ) return;
 
+
     function openTrainerPopup() {
 
         trainerOverlay.classList.add("active");
+
         document.body.style.overflow = "hidden";
 
         trainerFrame.src = "trainer-registeration.html";
 
     }
 
+
     function closeTrainerPopup() {
 
         trainerOverlay.classList.remove("active");
+
         document.body.style.overflow = "";
 
         trainerFrame.src = "";
 
     }
 
+
     trainerButtons.forEach(button => {
 
         button.addEventListener("click", event => {
 
             event.preventDefault();
+
             event.stopPropagation();
 
             openTrainerPopup();
@@ -550,15 +684,20 @@ function initTrainerPopup() {
 
     });
 
+
     closeTrainer.addEventListener("click", closeTrainerPopup);
+
 
     trainerOverlay.addEventListener("click", event => {
 
         if (event.target === trainerOverlay) {
+
             closeTrainerPopup();
+
         }
 
     });
+
 
     document.addEventListener("keydown", event => {
 
@@ -573,15 +712,18 @@ function initTrainerPopup() {
 
     });
 
+
     window.addEventListener("message", event => {
 
         if (event.origin !== window.location.origin) return;
+
 
         if (event.data?.type === "TEAM_UNITY_TRAINER_SUBMITTED") {
 
             closeTrainerPopup();
 
         }
+
 
         if (event.data?.type === "TEAM_UNITY_TRAINER_AUTH_SUCCESS") {
 
@@ -596,132 +738,186 @@ function initTrainerPopup() {
 
 }
 
+
 // =====================================================
-// TEAM UNITY - SEQUENTIAL ANNOUNCEMENT POPUPS
+// TEAM UNITY - MODULAR ANNOUNCEMENT POPUP SYSTEM
 // =====================================================
 
 function initAnnouncementPopups() {
 
-    const overlay =
-        document.getElementById("announcementOverlay");
 
-    const popup1 =
-        document.getElementById("announcementPopup1");
+    // ==========================================
+    // ANNOUNCEMENT IMAGE LIST
+    //
+    // ADD YOUR PNG/JPG IMAGE PATHS HERE
+    // ==========================================
 
-    const popup2 =
-        document.getElementById("announcementPopup2");
+    const ANNOUNCEMENTS = [
 
-    const close1 =
-        document.getElementById("closeAnnouncement1");
+        // ⭐ THIS IS WHERE YOU ADD YOUR ANNOUNCEMENT PNG
 
-    const close2 =
-        document.getElementById("closeAnnouncement2");
+        "src/announcement-1.png",
 
 
-    // Check required elements
+        // ADD FUTURE ANNOUNCEMENTS LIKE THIS:
 
-    if (
-        !overlay ||
-        !popup1 ||
-        !popup2 ||
-        !close1 ||
-        !close2
-    ) {
+        // "src/announcement-2.png",
+
+        // "src/announcement-3.png",
+
+        // "src/announcement-4.jpeg",
+
+    ];
+
+
+    // ==========================================
+    // HTML ELEMENTS
+    // ==========================================
+
+    const overlay = document.getElementById(
+        "announcementOverlay"
+    );
+
+    const image = document.getElementById(
+        "announcementImage"
+    );
+
+    const closeButton = document.getElementById(
+        "closeAnnouncement"
+    );
+
+
+    // Check required HTML elements.
+
+    if (!overlay || !image || !closeButton) {
+
         console.warn(
-            "TEAM UNITY: Announcement popup elements missing."
+            "TEAM UNITY: Announcement HTML elements missing."
         );
 
         return;
-    }
-
-
-    // SHOW FIRST POPUP
-
-    function showFirstPopup() {
-
-        popup1.hidden = false;
-        popup2.hidden = true;
-
-        overlay.classList.add("active");
 
     }
 
 
-    // SHOW SECOND POPUP
+    // ==========================================
+    // ANNOUNCEMENT STATE
+    // ==========================================
 
-    function showSecondPopup() {
-
-        popup1.hidden = true;
-        popup2.hidden = false;
-
-        overlay.classList.add("active");
-
-    }
+    let currentIndex = 0;
 
 
-    // CLOSE ALL POPUPS
+    // ==========================================
+    // CLOSE ALL ANNOUNCEMENTS
+    // ==========================================
 
-    function closeAllPopups() {
+    function closeAnnouncements() {
 
         overlay.classList.remove("active");
 
-        popup1.hidden = false;
-        popup2.hidden = true;
+        image.removeAttribute("src");
+
+        document.body.style.overflow = "";
+
+        console.log(
+            "TEAM UNITY: All announcements closed."
+        );
 
     }
 
 
-    // FIRST CLOSE BUTTON
-    // Closing first opens second.
+    // ==========================================
+    // SHOW ANNOUNCEMENT
+    // ==========================================
 
-    close1.addEventListener("click", () => {
+    function showAnnouncement(index) {
 
-        showSecondPopup();
+        // If no more announcements exist.
+
+        if (index >= ANNOUNCEMENTS.length) {
+
+            closeAnnouncements();
+
+            return;
+
+        }
+
+
+        currentIndex = index;
+
+
+        // Load current announcement image.
+
+        image.src = ANNOUNCEMENTS[currentIndex];
+
+
+        // Display popup.
+
+        overlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+
+        console.log(
+            "TEAM UNITY: Showing announcement",
+            currentIndex + 1
+        );
+
+    }
+
+
+    // ==========================================
+    // NEXT ANNOUNCEMENT
+    // ==========================================
+
+    function nextAnnouncement() {
+
+        showAnnouncement(currentIndex + 1);
+
+    }
+
+
+    // ==========================================
+    // CLOSE BUTTON
+    // ==========================================
+
+    closeButton.addEventListener("click", () => {
+
+        nextAnnouncement();
 
     });
 
 
-    // SECOND CLOSE BUTTON
-    // Closing second ends the popup sequence.
-
-    close2.addEventListener("click", () => {
-
-        closeAllPopups();
-
-    });
-
-
+    // ==========================================
     // ESCAPE KEY SUPPORT
+    // ==========================================
 
     document.addEventListener("keydown", event => {
 
-        if (!overlay.classList.contains("active")) {
-            return;
-        }
+        if (
+            event.key === "Escape" &&
+            overlay.classList.contains("active")
+        ) {
 
-        if (event.key === "Escape") {
-
-            if (!popup1.hidden) {
-
-                showSecondPopup();
-
-            } else {
-
-                closeAllPopups();
-
-            }
+            nextAnnouncement();
 
         }
 
     });
 
 
-    // START POPUP SEQUENCE WHEN PAGE LOADS
+    // ==========================================
+    // START ANNOUNCEMENTS
+    // ==========================================
 
-    showFirstPopup();
+    if (ANNOUNCEMENTS.length > 0) {
 
-    console.log(
-        "TEAM UNITY: Announcement popup sequence initialized."
-    );
+        showAnnouncement(0);
+
+    } else {
+
+        closeAnnouncements();
+
+    }
 
 }
