@@ -44,13 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 menuBtn.setAttribute("aria-expanded", "false");
 
             }
-
-// ==========================================
-// ANNOUNCEMENT POPUP SYSTEM
-// ==========================================
-
-initAnnouncementPopups();
-
         });
 
     }
@@ -184,6 +177,13 @@ initAnnouncementPopups();
     // ==========================================
 
     initTrainerPopup();
+
+    
+    // ==========================================
+    // ANNOUNCEMENT POPUP SYSTEM
+    // ==========================================
+    
+    initAnnouncementPopups();
 
 });
 
