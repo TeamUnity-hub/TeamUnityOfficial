@@ -162,7 +162,7 @@ window.TEAM_DATA = [
  {
   name:"Sanjay. S",
   role:"Trainer",
-  photo:"/api/drive-image/",
+  photo:"/api/drive-image/1apxteM2jpilK6S4pPzS5BgtguA7_KV46",
 
   skills: 
    [
