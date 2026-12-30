@@ -109,7 +109,7 @@ window.TEAM_DATA = [
 
  {
   name:"Samar Sait. I",
-  photo:"/api/drive-image/",
+  photo:"",
   role:"Artist",
 
   skills:
@@ -187,7 +187,7 @@ window.TEAM_DATA = [
  {
   name: "Madhan. N",
   role:"Artist",
-  photo:"/api/drive-image/",
+  photo:"/api/drive-image/1cnWmrmD-xp1iOI36cZ2EhOBhyQdx3LPc",
 
   skills:
    [
