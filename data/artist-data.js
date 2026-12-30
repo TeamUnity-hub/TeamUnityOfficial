@@ -75,7 +75,7 @@ window.TEAM_DATA = [
    { name:"portrait art", level:"lv4" },
    { name:"singing", level:"lv4" },
    { name:"marakkal", level:"lv4" },
-   { name:"event cordination", level:"lv4" },
+   { name:"event co-ordination", level:"lv4" },
    { name:"content creation", level:"lv4" },
   ],
 
@@ -137,7 +137,7 @@ window.TEAM_DATA = [
     { name: "theater play", level:"lv4"},
     { name: "adzap", level:"lv4"},
     { name: "channel surfing", level:"lv4"},
-    { name: "event cordination", level:"lv4"},
+    { name: "event co-ordination", level:"lv4"},
     { name: "event management", level:"lv4"},
    ],
  },
@@ -155,7 +155,8 @@ window.TEAM_DATA = [
     { name:"karagam", level:"lv4" },
     { name:"parai", level:"lv2" },
     { name:"marakkal", level:"lv2" },
-    { name:"event cordination", level:"lv2" },
+    { name:"event co-ordination", level:"lv2" },
+    { name:"event management", level: "lv2"}
    ],
  },
 
@@ -172,7 +173,7 @@ window.TEAM_DATA = [
     { name:"karagam", level:"lv4" },
     { name:"parai", level:"lv4" },
     { name:"marakkal", level:"lv4" },
-    { name:"event cordination", level:"lv4" },
+    { name:"event co-ordination", level:"lv4" },
     { name:"editing", level:"lv4" },
     { name:"communication", level:"lv4" },
     { name:"adzap", level:"lv4" },
@@ -204,9 +205,9 @@ window.TEAM_DATA = [
  },
 
  {
-  name:"",
-  skills:"",
-  role:"",
+  name:"sanjay",
+  picture:"/api/drive-image/",
+  role:"Trainer",
 
   skills: 
    [
@@ -218,9 +219,9 @@ window.TEAM_DATA = [
  },
 
  {
-  name: "",
-  role:"",
-  photo: "",
+  name: "Ramya. G",
+  role:"Trainer",
+  photo: "/api/drive-image/1KNUAH9uvSRh3SK1sG69Mq1EgSTrFHHrY",
 
   skills: 
    [
@@ -232,6 +233,8 @@ window.TEAM_DATA = [
     { name: "counselling skills", level: "lv1" },
     { name: "community skills", level: "lv1" },
    ],
+
+  description: "A passionate performing artist with 5 years of experience in Mime, Mono Act, and Theatre Acting. Skilled in observation, active listening, counselling, and communication. Interested in creative expression, performing arts, and connecting with people through artistic performances."
  },
 
  {
@@ -249,6 +252,48 @@ window.TEAM_DATA = [
   ],
 
   description: ""
+ },
+
+ {
+  name:"Kaviya. T",
+  role: "Trainer",
+  photo: "/api/drive-image/1d6gUlM4FBZ5JG-ifbORAyqEh84Q63_S5",
+
+  skills: 
+   [
+    { name: "event management", level: "lv4" },
+    { name: "event cordination", level: "lv4" },
+    { name: "parai", level: "lv4" },
+    { name: "oyil", level: "lv4" },
+    { name: "karagam", level: "lv4" },
+    { name: "theater play", level: "lv4" },
+    { name: "mime", level: "lv4" },
+    { name: "marakkal", level: "lv4" },
+    { name: "paniya tribe dance", level: "lv4" },
+    { name: "saataikuchi", level: "lv4" },
+    { name: "western dance", level: "lv2" },
+    { name: "silambam", level: "lv1" }
+   ],
+  description: "I am a passionate social worker, event management professional, folk artist, and theatre artist with 8 years of experience in the arts and cultural field. As the Co-Founder of Unity Organisation, I am committed to community development, youth empowerment, and creating social change through art and cultural activities. I have experience in coordinating events, engaging communities, and using folk arts and theatre as powerful tools to raise awareness and inspire positive change."
+ },
+
+ {
+  name: "Saran. R",
+  role: "Co-Lead",
+  photo: "/api/drive-image/1EujmefX2z2qZs6KNdtefuZsVdiYjj6Cd",
+
+  skills: 
+   [
+    { name: "parai", level: "lv4" },
+    { name: "oyil", level: "lv4" },
+    { name: "karagam", level: "lv4" },
+    { name: "saataikuchi", level: "lv4" },
+    { name: "theater play", level: "lv4" },
+    { name: "mime", level: "lv4" },
+    { name: "puppet", level: "lv4" },
+    { name: "event management", level: "lv4"},
+    { name: "event co-ordination", level: "lv4"}
+   ],
  },
 /*
   {
