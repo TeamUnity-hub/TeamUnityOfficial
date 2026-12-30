@@ -756,7 +756,7 @@ function initAnnouncementPopups() {
 
         // ⭐ THIS IS WHERE YOU ADD YOUR ANNOUNCEMENT PNG
 
-        "src/announcement-1.png",
+        "src/announcement-1.jpeg",
 
 
         // ADD FUTURE ANNOUNCEMENTS LIKE THIS:
