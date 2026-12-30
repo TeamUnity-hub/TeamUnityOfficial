@@ -763,7 +763,7 @@ function initAnnouncementPopups() {
     // SETTINGS
     // ==========================================
 
-    const SLIDE_DURATION = 15000;
+    const SLIDE_DURATION = 7500;
 
 
     // ==========================================
